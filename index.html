@@ -4,145 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ديجيتال — ألعاب وتجارب صغيرة</title>
-<meta name="description" content="ديجيتال استوديو مستقل بيصنع ألعاب ويندوز وتجارب صغيرة. أول إصدار: مطاردة القاهرة، متاحة للتحميل مجاناً.">
-<meta name="theme-color" content="#08090c">
+<meta name="description" content="ديجيتال استوديو مستقل في القاهرة بيصنع ألعاب ويندوز وتجارب صغيرة. مطاردة القاهرة متاحة للتحميل مجاناً.">
+<meta name="theme-color" content="#07080b">
+<meta name="color-scheme" content="dark">
 <link rel="preload" as="image" href="assets/cairo-chase.png">
+<link rel="preload" as="font" type="font/ttf" href="assets/NotoSansArabic-Bold.ttf" crossorigin>
 <style>
 @font-face{font-family:Noto;src:url(assets/NotoSansArabic-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Noto;src:url(assets/NotoSansArabic-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
 :root{
-  --bg:#08090c;
-  --panel:#0f1117;
-  --panel2:#14171f;
-  --line:rgba(232,180,74,.18);
-  --line-soft:rgba(244,241,234,.09);
-  --gold:#e8b44a;
-  --gold-hi:#f8e0a8;
-  --text:#f4f1ea;
-  --mute:#a69f92;
+  --bg:#07080b; --bg2:#0a0c11; --panel:#0e1016; --panel2:#12151d;
+  --line:rgba(232,180,74,.16); --soft:rgba(245,242,236,.08);
+  --gold:#e8b44a; --gold-hi:#f9e3b0; --text:#f5f2ec; --mute:#a09a8d;
+  --r:20px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Noto,Tahoma,sans-serif;line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-  background-image:
-    radial-gradient(1200px 700px at 78% -14%,rgba(232,180,74,.14),transparent 62%),
-    radial-gradient(800px 520px at 4% 4%,rgba(232,180,74,.05),transparent 60%),
-    radial-gradient(1000px 760px at 50% 112%,rgba(232,180,74,.06),transparent 65%);
-  background-repeat:no-repeat;
+  margin:0;background:var(--bg);color:var(--text);font-family:Noto,Tahoma,sans-serif;
+  line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-body:before{content:"";position:fixed;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,180,74,.55),transparent);z-index:60}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 620px at 84% -8%,rgba(232,180,74,.16),transparent 62%),
+    radial-gradient(700px 500px at 8% 12%,rgba(232,180,74,.06),transparent 60%),
+    radial-gradient(1100px 800px at 50% 116%,rgba(232,180,74,.07),transparent 66%);
+}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(245,242,236,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,236,.03) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(1000px 700px at 70% 0%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(1000px 700px at 70% 0%,#000 0%,transparent 78%);
+}
 img{max-width:100%;display:block;height:auto}
+figure{margin:0}
 a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
+.progress{position:fixed;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-hi),var(--gold));z-index:80;transition:width .1s linear}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,9,12,.74);border-bottom:1px solid var(--line-soft)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
-.mark{width:14px;height:14px;background:linear-gradient(140deg,var(--gold-hi),var(--gold));transform:rotate(45deg);border-radius:3px;box-shadow:0 0 20px rgba(232,180,74,.6)}
-.brand b{font-size:23px;font-weight:700;display:block;line-height:1.2}
-.brand small{font-size:12.5px;color:var(--mute);display:block;line-height:1.2}
-.links{display:flex;gap:32px;font-size:15px;color:var(--mute)}
-.links a{text-decoration:none;transition:color .25s}
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,8,11,.62);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:13px;height:13px;background:linear-gradient(140deg,var(--gold-hi),var(--gold));transform:rotate(45deg);border-radius:3px;box-shadow:0 0 22px rgba(232,180,74,.7)}
+.brand b{font-size:22px;font-weight:700;display:block;line-height:1.15}
+.brand small{font-size:11.5px;color:var(--mute);display:block;line-height:1.2}
+.links{display:flex;gap:28px;font-size:14.5px;color:var(--mute)}
+.links a{text-decoration:none;position:relative;transition:color .25s}
 .links a:hover{color:var(--gold-hi)}
+.navcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 20px;border-radius:11px;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 10px 26px -12px rgba(232,180,74,.9);transition:transform .2s}
+.navcta:hover{transform:translateY(-1px)}
 
 /* hero */
-.hero{padding:104px 0 20px}
-.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:14px;font-weight:700}
-.eyebrow:before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-h1{font-size:clamp(2.5rem,6.2vw,4.9rem);line-height:1.12;font-weight:700;margin:22px 0 24px;max-width:19ch;text-wrap:balance}
-h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mute);font-size:19px;max-width:40ch;margin:0 0 34px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:15px 32px;border-radius:14px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 16px 38px -16px rgba(232,180,74,.8)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 22px 48px -16px rgba(232,180,74,1)}
-.btn-ghost{border:1px solid var(--line-soft);color:var(--text)}
+.hero{padding:68px 0 20px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--gold);
+  border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:5px 15px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(232,180,74,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,180,74,.55)}70%{box-shadow:0 0 0 11px rgba(232,180,74,0)}100%{box-shadow:0 0 0 0 rgba(232,180,74,0)}}
+h1{font-size:clamp(2.3rem,4.35vw,3.6rem);line-height:1.12;font-weight:700;margin:20px 0 18px}
+h1 .gold{background:linear-gradient(100deg,var(--gold-hi),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:18.5px;max-width:36ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16.5px;padding:14px 30px;border-radius:13px;transition:transform .22s,box-shadow .22s,border-color .22s,background .22s}
+.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 18px 40px -18px rgba(232,180,74,.95)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 24px 52px -18px rgba(232,180,74,1)}
+.btn-ghost{border:1px solid var(--soft);color:var(--text);background:rgba(255,255,255,.02)}
 .btn-ghost:hover{border-color:var(--line);transform:translateY(-2px)}
-.free{color:var(--mute);font-size:14px;margin-right:6px}
+.meta-row{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:13.5px;margin-top:22px;flex-wrap:wrap}
+.meta-row i{width:4px;height:4px;border-radius:50%;background:rgba(160,154,141,.6);display:inline-block}
 
-.shot{position:relative;margin-top:64px}
-.shot:before{content:"";position:absolute;inset:-8% -6% -14% -6%;background:radial-gradient(closest-side,rgba(232,180,74,.2),transparent 74%);filter:blur(10px);z-index:0}
-.shot figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(232,180,74,.28);box-shadow:0 50px 110px -46px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 22s ease-in-out infinite alternate}
-.shot figure:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,12,.62),rgba(8,9,12,0) 46%)}
-.shot figcaption{position:absolute;bottom:18px;right:18px;z-index:2;font-size:13px;color:#e7e0d2;background:rgba(8,9,12,.55);border:1px solid rgba(244,241,234,.14);border-radius:999px;padding:6px 16px;backdrop-filter:blur(8px)}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+.visual{position:relative;perspective:1400px}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(232,180,74,.3);
+  box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;
+  transform:rotateY(-9deg) rotateX(3deg) scale(.985);transition:transform .6s cubic-bezier(.2,.7,.3,1);
+  aspect-ratio:16/9;background:#0a0c11}
+.visual:hover .frame{transform:rotateY(0deg) rotateX(0deg) scale(1)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,11,.55),transparent 42%)}
+.glass{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#eae3d5;
+  background:rgba(10,12,17,.62);border:1px solid rgba(245,242,236,.14);border-radius:999px;padding:7px 14px;backdrop-filter:blur(10px)}
+.glass.on-frame{bottom:16px;right:16px}
+.glass-float{top:-14px;left:-10px;transform:none}
+.halo{position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(232,180,74,.24),transparent 72%);filter:blur(12px);z-index:0}
+
+/* ticker */
+.ticker{margin:56px 0 0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);overflow:hidden;background:rgba(255,255,255,.012)}
+.track{display:flex;gap:0;width:max-content;animation:marquee 34s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:26px;padding:15px 26px;font-size:14px;color:var(--mute);white-space:nowrap}
+.track span b{color:var(--gold);font-weight:700}
+.track span:after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(232,180,74,.5);display:inline-block}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--soft);border-radius:18px;overflow:hidden;margin:56px 0 0;background:rgba(255,255,255,.014)}
+.stat{padding:26px 24px;border-left:1px solid var(--soft)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:26px;font-weight:700;color:var(--gold);line-height:1.3}
+.stat span{font-size:13.5px;color:var(--mute)}
 
 /* sections */
-section{padding:84px 0 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 24px}
-h2{font-size:clamp(1.7rem,2.9vw,2.35rem);font-weight:700;margin:10px 0 0}
-.sec-note{color:var(--mute);font-size:15px;margin:0 0 4px}
-.rule{height:1px;background:linear-gradient(90deg,var(--line),rgba(232,180,74,.03) 70%,transparent);margin:0 0 34px}
+section{padding:96px 0 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13.5px;font-weight:700}
+.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+h2{font-size:clamp(1.8rem,3.2vw,2.7rem);font-weight:700;margin:12px 0 0;line-height:1.2}
+.sub{color:var(--mute);font-size:15.5px;margin:0;max-width:32ch}
 
-/* game card */
-.game{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
-.game:hover{border-color:rgba(232,180,74,.36);box-shadow:0 40px 90px -46px rgba(232,180,74,.42)}
-.game .pic{position:relative;overflow:hidden;min-height:340px}
-.game .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .9s ease}
-.game:hover .pic img{transform:scale(1.05)}
-.game .info{padding:44px 40px}
+/* game block */
+.game{display:grid;grid-template-columns:1.08fr .92fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  background:linear-gradient(165deg,var(--panel2),var(--panel));transition:border-color .3s,box-shadow .3s}
+.game:hover{border-color:rgba(232,180,74,.4);box-shadow:0 50px 110px -60px rgba(232,180,74,.5)}
+.game .shot{position:relative;min-height:360px;overflow:hidden}
+.game .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1s ease}
+.game:hover .shot img{transform:scale(1.045)}
+.game .body{padding:46px 42px;display:flex;flex-direction:column;justify-content:center}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tag{font-size:13px;font-weight:700;color:var(--gold);border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:3px 14px}
-.game h3{font-size:clamp(1.6rem,2.4vw,2rem);margin:0 0 12px;font-weight:700}
-.game p{color:var(--mute);margin:0 0 24px;font-size:16.5px}
-.meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line-soft)}
-.meta b{color:var(--text);font-weight:700}
-.hint{color:var(--mute);font-size:13.5px;margin-top:14px}
+.tag{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:3px 13px}
+.game h3{font-size:clamp(1.7rem,2.6vw,2.15rem);margin:0 0 12px;font-weight:700}
+.game p{color:var(--mute);margin:0 0 22px;font-size:16px}
+.list{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
+.list li{display:flex;gap:10px;align-items:flex-start;color:#cfc9bd;font-size:15px}
+.list li:before{content:"";width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg);flex:none;box-shadow:0 0 12px rgba(232,180,74,.6)}
+.hint{color:var(--mute);font-size:13px;margin-top:12px}
+
+/* gifts */
+.gifts{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.gift{grid-column:span 2}
+.gift:nth-child(4),.gift:nth-child(5){grid-column:span 3}
+.gift{position:relative;border:1px solid var(--soft);border-radius:18px;padding:26px 24px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.gift:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 30px 60px -40px rgba(232,180,74,.8)}
+.gift:after{content:"";position:absolute;top:-60px;left:-60px;width:150px;height:150px;background:radial-gradient(closest-side,rgba(232,180,74,.22),transparent);pointer-events:none}
+.gift .n{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:1px 9px;display:inline-block;margin-bottom:16px}
+.gift h4{margin:0 0 6px;font-size:18.5px;font-weight:700}
+.gift p{margin:0;color:var(--mute);font-size:15px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.gal figure{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--soft);aspect-ratio:2.28/1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;bottom:0;right:0;left:0;padding:36px 18px 14px;font-size:13px;color:#e7e0d2;
+  background:linear-gradient(transparent,rgba(7,8,11,.86))}
 
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.tile{position:relative;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:18px;padding:34px 30px;overflow:hidden;transition:border-color .3s,transform .3s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tile{position:relative;border:1px solid var(--soft);border-radius:18px;padding:30px 28px;background:rgba(255,255,255,.018);overflow:hidden;transition:border-color .3s,transform .3s}
 .tile:hover{border-color:var(--line);transform:translateY(-3px)}
-.tile:after{content:"";position:absolute;top:-70px;left:-70px;width:170px;height:170px;background:radial-gradient(closest-side,rgba(232,180,74,.2),transparent);pointer-events:none}
-.tile .chip{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 13px;display:inline-block;margin-bottom:16px}
-.tile h3{margin:0 0 8px;font-size:20px;font-weight:700}
-.tile p{margin:0;color:var(--mute);font-size:15.5px}
+.tile .chip2{font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 12px;display:inline-block;margin-bottom:14px}
+.tile h4{margin:0 0 6px;font-size:18.5px;font-weight:700}
+.tile p{margin:0;color:var(--mute);font-size:14.5px}
+
+/* cta band */
+.band{margin:96px 0 0;position:relative;border:1px solid var(--line);border-radius:26px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(232,180,74,.12),rgba(232,180,74,.02) 60%),var(--panel);text-align:center;padding:64px 30px}
+.band:before{content:"";position:absolute;inset:auto -10% -60% -10%;height:340px;background:radial-gradient(closest-side,rgba(232,180,74,.28),transparent);filter:blur(18px)}
+.band h3{position:relative;font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 12px;font-weight:700}
+.band p{position:relative;color:var(--mute);margin:0 0 26px;font-size:16px}
+.band .btn{position:relative}
 
 /* footer */
-footer{margin-top:80px;border-top:1px solid var(--line-soft);padding:36px 0 52px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:1px;transition:color .25s,border-color .25s}
+footer{margin-top:80px;border-top:1px solid var(--soft);padding:38px 0 56px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--soft);padding-bottom:1px;transition:color .25s,border-color .25s}
 footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 
 /* motion */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-.hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .shot{animation:up .95s cubic-bezier(.2,.7,.3,1) both}
-.hero h1{animation-delay:.07s}.hero .lead{animation-delay:.14s}.hero .cta{animation-delay:.21s}.hero .shot{animation-delay:.3s}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.hero .chip,.hero h1,.hero .lead,.hero .cta,.hero .meta-row,.hero .visual{animation:up 1s cubic-bezier(.2,.7,.3,1) both}
+.hero h1{animation-delay:.06s}.hero .lead{animation-delay:.13s}.hero .cta{animation-delay:.2s}
+.hero .meta-row{animation-delay:.26s}.hero .visual{animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-@media(max-width:900px){
-  h1{font-size:clamp(1.95rem,8.2vw,2.7rem);max-width:none}
-  .hero{padding:64px 0 8px}
-  .shot{margin-top:40px}
-  .shot figure{border-radius:16px}
+@media(min-width:1001px){.visual{margin-left:-4vw}}
+@media(max-width:1000px){
+  .hero{padding:52px 0 12px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .frame{transform:none}
   .game{grid-template-columns:1fr}
-  .game .pic{min-height:0;aspect-ratio:16/9}
-  .game .info{padding:30px 24px}
-  .nav .wrap{height:66px}
-  .links{gap:18px;font-size:14px}
-  .brand small{display:none}
-  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
-  section{padding-top:44px}
-  .lead{font-size:17.5px}
+  .game .shot{min-height:0;aspect-ratio:16/9}
+  .game .body{padding:30px 24px}
+  .gal{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-top:1px solid var(--soft)}
+  .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+  .stat:nth-child(3){border-left:0}
+  section{padding-top:70px}
+  .head{flex-direction:column;align-items:flex-start;gap:10px}
+  h1{font-size:clamp(2.05rem,7.4vw,2.85rem)}
+  .band{padding:46px 22px;margin-top:70px}
 }
-@media(max-width:700px){
-  .shot figcaption{display:none}
-  .hero .free{display:block;margin:4px 0 0}
+@media(max-width:900px){
+  .gifts{grid-template-columns:1fr 1fr}
+  .gift,.gift:nth-child(4),.gift:nth-child(5){grid-column:span 1}
+  .gift:last-child{grid-column:span 2}
+}
+@media(max-width:620px){
+  .links{display:none}
+  .glass-float{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 18px}
+  .stat b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){
-  .reveal,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .shot{opacity:1!important;transform:none!important;animation:none!important}
-  .shot img{animation:none}
+  .rv,.hero .chip,.hero h1,.hero .lead,.hero .cta,.hero .meta-row,.hero .visual{opacity:1!important;transform:none!important;animation:none!important}
+  .track{animation:none}
+  .dot{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
 <div class="nav">
   <div class="wrap">
@@ -151,89 +227,145 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
       <span><b>ديجيتال</b><small>ألعاب وتجارب صغيرة</small></span>
     </a>
     <nav class="links">
-      <a href="#games">الألعاب</a>
+      <a href="#game">اللعبة</a>
+      <a href="#gifts">الهدايا</a>
+      <a href="#shots">من جوّه</a>
       <a href="#projects">المشاريع</a>
-      <a href="https://github.com/WODIRKAL" target="_blank" rel="noopener">جيت هاب</a>
     </nav>
+    <a class="navcta" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل</a>
   </div>
 </div>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow">استوديو مستقل · القاهرة</div>
-    <h1>بنصنع ألعاب صغيرة،<br><em>بإحساس كبير</em></h1>
-    <p class="lead">ديجيتال استوديو مستقل بيعمل ألعاب ويندوز وتجارب صغيرة، من الفكرة للتنفيذ. أول إصدار عندنا لعبة مطاردة القاهرة، ومتاحة للتحميل مجاناً.</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="#games">حمّل اللعبة</a>
-      <a class="btn btn-ghost" href="#projects">شوف المشاريع</a>
-      <span class="free">مجاناً · من غير تسجيل</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="chip"><span class="dot"></span> الإصدار 0.1 متاح دلوقتي</span>
+      <h1>بنصنع ألعاب صغيرة،<br><span class="gold">بإحساس كبير</span></h1>
+      <p class="lead">استوديو مستقل في القاهرة. بنعمل ألعاب ويندوز وتجارب صغيرة، من الفكرة للتنفيذ. أول إصدار: مطاردة القاهرة.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">حمّل اللعبة</a>
+        <a class="btn btn-ghost" href="#game">شوف اللعبة</a>
+      </div>
+      <div class="meta-row"><span>مجاناً</span><i></i><span>ويندوز 64-bit</span><i></i><span>ملف واحد، حوالي 40 ميجا</span></div>
+    </div>
+    <div class="visual">
+      <div class="halo"></div>
+      <figure class="frame">
+        <img src="assets/cairo-chase.png" alt="لقطة من لعبة مطاردة القاهرة: العربية في شارع ليلي في القاهرة">
+        <span class="glass on-frame">من داخل اللعبة</span>
+      </figure>
+      <span class="glass glass-float">مطاردة القاهرة · 2026</span>
     </div>
   </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>ديجيتال</span><span><b>مطاردة القاهرة</b></span><span>ألعاب ويندوز</span><span>هدايا لايف تيك توك</span><span>القاهرة</span><span>مجاناً للتحميل</span>
+      <span>ديجيتال</span><span><b>مطاردة القاهرة</b></span><span>ألعاب ويندوز</span><span>هدايا لايف تيك توك</span><span>القاهرة</span><span>مجاناً للتحميل</span>
+    </div>
+  </div>
+
   <div class="wrap">
-    <div class="shot">
-      <figure>
-        <img src="assets/cairo-chase.png" alt="لقطة من لعبة مطاردة القاهرة: العربية بتجري في شوارع المدينة بالليل">
-        <figcaption>من داخل اللعبة · مطاردة القاهرة</figcaption>
-      </figure>
+    <div class="stats rv">
+      <div class="stat"><b>0.1</b><span>الإصدار الحالي</span></div>
+      <div class="stat"><b>40MB</b><span>حجم التحميل</span></div>
+      <div class="stat"><b>64-bit</b><span>ويندوز</span></div>
+      <div class="stat"><b>مجاناً</b><span>من غير تسجيل</span></div>
     </div>
   </div>
 </header>
 
-<section id="games">
+<section id="game">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="head rv">
       <div>
-        <div class="eyebrow">الألعاب</div>
-        <h2>اللي نزل منّا</h2>
+        <div class="eyebrow">اللعبة</div>
+        <h2>مطاردة القاهرة</h2>
       </div>
-      <p class="sec-note">تحميل مباشر، من غير حسابات ولا مشتريات.</p>
+      <p class="sub">مطاردة بوليس بالليل في شوارع المدينة، وهدايا اللايف بتغيّر اللعبة في نفس اللحظة.</p>
     </div>
-    <div class="rule reveal"></div>
 
-    <article class="game reveal">
-      <div class="pic">
-        <img src="assets/cairo-chase.png" alt="مطاردة القاهرة">
+    <article class="game rv">
+      <div class="shot">
+        <img src="assets/game-crop.png" alt="مطاردة القاهرة">
       </div>
-      <div class="info">
-        <div class="tags"><span class="tag">لعبة ويندوز</span><span class="tag">مجانية</span></div>
-        <h3>مطاردة القاهرة</h3>
-        <p>مطاردة بوليس بالليل في شوارع القاهرة. سوق بالكيبورد واهرب، والهدايا من لايف تيك توك بتغيّر اللعبة في نفس اللحظة: وردة بتصلّح العربية، دوناتس بتقفل الطريق، قلب بيدي نيترو، ورشاش للهدايا الكبيرة.</p>
-        <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل اللعبة</a>
-        <div class="hint">ملف zip واحد، فك الضغط وشغّل CairoChase.exe</div>
-        <div class="meta">
-          <span><b>ويندوز</b> 64-bit</span>
-          <span><b>الحجم</b> حوالي 40 ميجا</span>
-          <span><b>الإصدار</b> 0.1</span>
+      <div class="body">
+        <div class="tags"><span class="tag">لعبة ويندوز</span><span class="tag">مجانية</span><span class="tag">نسخة 0.1</span></div>
+        <h3>سوق، اهرب، وخلّي الهدايا تلعب معاك</h3>
+        <p>لعبة مطاردة بالعربية في شوارع القاهرة بالليل، بإضاءة ولوحات محلات وأصوات مدينة. اللي بيدخل اللايف بيشارك فعلاً: كل هدية بتحصل في اللعبة على طول.</p>
+        <ul class="list">
+          <li>سواقة بالكيبورد، وشوارع بتتغيّر كل مرة</li>
+          <li>عربيات بوليس بتطاردك وبتزيد مع الوقت</li>
+          <li>هدايا اللايف بتصلّح، بتعطّل، وبتسلّح</li>
+          <li>واجهة عربية وأصوات من جوّه اللعبة</li>
+        </ul>
+        <div>
+          <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل اللعبة</a>
         </div>
+        <div class="hint">ملف zip واحد · فك الضغط وشغّل CairoChase.exe</div>
       </div>
     </article>
   </div>
 </section>
 
-<section id="projects">
+<section id="gifts">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="head rv">
       <div>
-        <div class="eyebrow">المشاريع</div>
-        <h2>شغل تاني في الطريق</h2>
+        <div class="eyebrow">هدايا اللايف</div>
+        <h2>كل هدية ليها تأثير</h2>
       </div>
-      <p class="sec-note">كل مشروع بننزّله هنا أول ما يخلص.</p>
+      <p class="sub">الجمهور بيشارك اللعبة من غير ما يفتحها.</p>
     </div>
-    <div class="rule reveal"></div>
-    <div class="grid">
-      <div class="tile reveal">
-        <span class="chip">قيد التطوير</span>
-        <h3>لعبة جديدة</h3>
-        <p>لعبة تانية بنشتغل عليها دلوقتي. هتلاقي هنا تفاصيلها ولينك التحميل أول ما تخلص.</p>
-      </div>
-      <div class="tile reveal">
-        <span class="chip">قريباً</span>
-        <h3>مشروع صغير</h3>
-        <p>أداة صغيرة بتوفّر وقت في الشغل اليومي. هنضيفها هنا مع شرح سريع لطريقة استخدامها.</p>
-      </div>
+    <div class="gifts">
+      <div class="gift rv"><span class="n">01</span><h4>وردة</h4><p>بتصلّح العربية وترجّع جزء من الصحة.</p></div>
+      <div class="gift rv"><span class="n">02</span><h4>دوناتس</h4><p>بتنزّل عوائق في الطريق قدامك.</p></div>
+      <div class="gift rv"><span class="n">03</span><h4>قلب ١٠٠</h4><p>نيترو: سرعة زيادة لثواني.</p></div>
+      <div class="gift rv"><span class="n">04</span><h4>٥٠٠ عملة</h4><p>رشاش يخلّي العربية تضرب.</p></div>
+      <div class="gift rv"><span class="n">05</span><h4>تخريب</h4><p>بوليس أكتر، أو قلب العربية.</p></div>
     </div>
   </div>
 </section>
+
+<section id="shots">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="eyebrow">من جوّه اللعبة</div>
+        <h2>شوارع القاهرة بالليل</h2>
+      </div>
+      <p class="sub">لوحات محلات، إضاءة، وأسفلت مبلول.</p>
+    </div>
+    <div class="gal">
+      <figure class="rv"><img src="assets/gal-chase.png" alt="مطاردة في شارع ليلي"><figcaption>مطاردة · عربية البوليس وراك</figcaption></figure>
+      <figure class="rv"><img src="assets/gal-side.png" alt="منظر جانبي للعربية في الشارع"><figcaption>الشارع · لوحات محلات القاهرة</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <div class="eyebrow">المشاريع</div>
+        <h2>اللي جاي</h2>
+      </div>
+      <p class="sub">كل مشروع بننزّله هنا أول ما يخلص.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile rv"><span class="chip2">قيد التطوير</span><h4>لعبة جديدة</h4><p>لعبة تانية بنشتغل عليها دلوقتي، بتفكرة مختلفة عن المطاردة.</p></div>
+      <div class="tile rv"><span class="chip2">قريباً</span><h4>أدوات صغيرة</h4><p>أدوات بتوفّر وقت في الشغل اليومي، هنضيفها هنا مع شرح سريع.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band rv">
+    <h3>جرّب مطاردة القاهرة</h3>
+    <p>تحميل مباشر، ملف واحد، من غير حساب ولا تسجيل.</p>
+    <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">حمّل اللعبة (ويندوز)</a>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -244,11 +376,18 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 
 <script>
 (function(){
-  var els=document.querySelectorAll('.reveal');
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-  },{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -50px 0px'});
   for(var j=0;j<els.length;j++)io.observe(els[j]);
 })();
 </script>
