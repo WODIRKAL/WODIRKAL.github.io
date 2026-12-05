@@ -5,272 +5,261 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ديجيتال — ألعاب وتجارب صغيرة</title>
 <meta name="description" content="ديجيتال استوديو مستقل في القاهرة بيصنع ألعاب ويندوز وتجارب صغيرة. مطاردة القاهرة متاحة للتحميل مجاناً.">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#05060a">
 <meta name="color-scheme" content="dark">
-<link rel="preload" as="image" href="assets/cairo-chase.png">
+<link rel="preload" as="image" href="assets/hero-car.jpg">
 <link rel="preload" as="font" type="font/ttf" href="assets/NotoSansArabic-Bold.ttf" crossorigin>
 <style>
 @font-face{font-family:Noto;src:url(assets/NotoSansArabic-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Noto;src:url(assets/NotoSansArabic-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
 :root{
-  --bg:#07080b; --bg2:#0a0c11; --panel:#0e1016; --panel2:#12151d;
-  --line:rgba(232,180,74,.16); --soft:rgba(245,242,236,.08);
-  --gold:#e8b44a; --gold-hi:#f9e3b0; --text:#f5f2ec; --mute:#a09a8d;
-  --r:20px;
+  --bg:#05060a; --ink:#0a0c11;
+  --gold:#e8b44a; --gold-hi:#ffe6b0; --amber:#ff9d3c;
+  --text:#f6f3ec; --mute:#a49d90;
+  --glass:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  --bd:rgba(255,255,255,.09);
+  --bd-gold:rgba(232,180,74,.22);
+  --shadow:0 30px 70px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);font-family:Noto,Tahoma,sans-serif;
-  line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(900px 620px at 84% -8%,rgba(232,180,74,.16),transparent 62%),
-    radial-gradient(700px 500px at 8% 12%,rgba(232,180,74,.06),transparent 60%),
-    radial-gradient(1100px 800px at 50% 116%,rgba(232,180,74,.07),transparent 66%);
-}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:linear-gradient(rgba(245,242,236,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,236,.03) 1px,transparent 1px);
-  background-size:72px 72px;
-  -webkit-mask-image:radial-gradient(1000px 700px at 70% 0%,#000 0%,transparent 78%);
-  mask-image:radial-gradient(1000px 700px at 70% 0%,#000 0%,transparent 78%);
-}
-img{max-width:100%;display:block;height:auto}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Noto,Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 figure{margin:0}
+img{max-width:100%;display:block;height:auto}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
-.progress{position:fixed;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-hi),var(--gold));z-index:80;transition:width .1s linear}
+
+/* backdrop */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .glow{position:absolute;top:-32%;left:50%;transform:translateX(-50%);width:1500px;height:1100px;
+  background:radial-gradient(closest-side,rgba(232,180,74,.20),rgba(255,157,60,.06) 55%,transparent 78%);filter:blur(30px)}
+.bg .glow2{position:absolute;top:38%;right:-12%;width:700px;height:700px;
+  background:radial-gradient(closest-side,rgba(232,180,74,.10),transparent 70%);filter:blur(40px)}
+.bg .stars{position:absolute;inset:0;opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 12px 24px,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 132px 88px,rgba(255,255,255,.35),transparent),
+    radial-gradient(1.6px 1.6px at 64px 152px,rgba(255,255,255,.30),transparent),
+    radial-gradient(1px 1px at 186px 42px,rgba(255,255,255,.28),transparent);
+  background-size:240px 240px,320px 320px,420px 420px,300px 300px}
+.progress{position:fixed;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-hi),var(--amber));z-index:90}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:60;background:rgba(7,8,11,.62);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--soft)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:13px;height:13px;background:linear-gradient(140deg,var(--gold-hi),var(--gold));transform:rotate(45deg);border-radius:3px;box-shadow:0 0 22px rgba(232,180,74,.7)}
-.brand b{font-size:22px;font-weight:700;display:block;line-height:1.15}
-.brand small{font-size:11.5px;color:var(--mute);display:block;line-height:1.2}
-.links{display:flex;gap:28px;font-size:14.5px;color:var(--mute)}
-.links a{text-decoration:none;position:relative;transition:color .25s}
-.links a:hover{color:var(--gold-hi)}
-.navcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 20px;border-radius:11px;
-  background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 10px 26px -12px rgba(232,180,74,.9);transition:transform .2s}
+.nav{position:sticky;top:0;z-index:70;padding:14px 0}
+.nav-in{display:flex;align-items:center;gap:18px;padding:8px 10px 8px 10px;border-radius:999px;
+  background:rgba(12,14,20,.62);border:1px solid var(--bd);backdrop-filter:blur(20px) saturate(140%);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;padding:0 8px}
+.mark{width:12px;height:12px;background:linear-gradient(140deg,var(--gold-hi),var(--gold));transform:rotate(45deg);border-radius:3px;box-shadow:0 0 20px rgba(232,180,74,.8)}
+.brand b{font-size:20px;font-weight:700;line-height:1}
+.brand small{display:none}
+.links{display:flex;gap:4px;margin:0 auto}
+.links a{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 16px;border-radius:999px;transition:color .25s,background .25s}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.links a.on{color:#160f02;background:linear-gradient(160deg,var(--gold-hi),var(--gold));font-weight:700}
+.navcta{display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 12px 30px -14px rgba(232,180,74,.95);transition:transform .2s}
 .navcta:hover{transform:translateY(-1px)}
 
 /* hero */
-.hero{padding:68px 0 20px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--gold);
-  border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:5px 15px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(232,180,74,.7);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,180,74,.55)}70%{box-shadow:0 0 0 11px rgba(232,180,74,0)}100%{box-shadow:0 0 0 0 rgba(232,180,74,0)}}
-h1{font-size:clamp(2.3rem,4.35vw,3.6rem);line-height:1.12;font-weight:700;margin:20px 0 18px}
-h1 .gold{background:linear-gradient(100deg,var(--gold-hi),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mute);font-size:18.5px;max-width:36ch;margin:0 0 30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16.5px;padding:14px 30px;border-radius:13px;transition:transform .22s,box-shadow .22s,border-color .22s,background .22s}
-.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 18px 40px -18px rgba(232,180,74,.95)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 24px 52px -18px rgba(232,180,74,1)}
-.btn-ghost{border:1px solid var(--soft);color:var(--text);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{border-color:var(--line);transform:translateY(-2px)}
-.meta-row{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:13.5px;margin-top:22px;flex-wrap:wrap}
-.meta-row i{width:4px;height:4px;border-radius:50%;background:rgba(160,154,141,.6);display:inline-block}
+.hero{position:relative;padding:52px 0 10px;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:.95fr 1.2fr .85fr;gap:16px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--gold);
+  border:1px solid var(--bd-gold);background:rgba(232,180,74,.08);border-radius:999px;padding:6px 16px}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,180,74,.6)}70%{box-shadow:0 0 0 10px rgba(232,180,74,0)}100%{box-shadow:0 0 0 0 rgba(232,180,74,0)}}
+h1{font-size:clamp(2.3rem,3.75vw,3.5rem);line-height:1.12;font-weight:700;margin:18px 0 16px}
+h1 .g{background:linear-gradient(100deg,var(--gold-hi),var(--gold) 68%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:16.5px;margin:0 0 26px;max-width:34ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;font-size:15.5px;
+  padding:13px 28px;border-radius:999px;transition:transform .22s,box-shadow .22s,border-color .22s,background .22s}
+.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 18px 44px -20px rgba(232,180,74,1)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 24px 56px -20px rgba(232,180,74,1)}
+.btn-ghost{border:1px solid rgba(255,255,255,.18);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--bd-gold);transform:translateY(-2px)}
+.note{color:var(--mute);font-size:12.5px;margin-top:16px}
 
-.visual{position:relative;perspective:1400px}
-.frame{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(232,180,74,.3);
-  box-shadow:0 60px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;
-  transform:rotateY(-9deg) rotateX(3deg) scale(.985);transition:transform .6s cubic-bezier(.2,.7,.3,1);
-  aspect-ratio:16/9;background:#0a0c11}
-.visual:hover .frame{transform:rotateY(0deg) rotateX(0deg) scale(1)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,8,11,.55),transparent 42%)}
-.glass{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#eae3d5;
-  background:rgba(10,12,17,.62);border:1px solid rgba(245,242,236,.14);border-radius:999px;padding:7px 14px;backdrop-filter:blur(10px)}
-.glass.on-frame{bottom:16px;right:16px}
-.glass-float{top:-14px;left:-10px;transform:none}
-.halo{position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(232,180,74,.24),transparent 72%);filter:blur(12px);z-index:0}
+.art{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
+.art .halo{position:absolute;inset:-22% -14%;background:radial-gradient(closest-side,rgba(232,180,74,.30),rgba(255,157,60,.10) 55%,transparent 76%);filter:blur(18px)}
+.art .ring{position:absolute;border-radius:50%;border:1px solid rgba(232,180,74,.13);pointer-events:none}
+.art .r1{inset:-6% 4%}
+.art .r2{inset:-22% -8%;border-color:rgba(232,180,74,.07)}
+.art .r3{inset:12% 18%;border-color:rgba(232,180,74,.16)}
+.art img{position:relative;width:128%;max-width:none;margin:0 -14%;
+  -webkit-mask-image:radial-gradient(64% 68% at 50% 50%,#000 42%,transparent 92%);
+  mask-image:radial-gradient(64% 68% at 50% 50%,#000 42%,transparent 92%);
+  animation:float 9s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-14px)}}
 
-/* ticker */
-.ticker{margin:56px 0 0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);overflow:hidden;background:rgba(255,255,255,.012)}
-.track{display:flex;gap:0;width:max-content;animation:marquee 34s linear infinite}
-.track span{display:inline-flex;align-items:center;gap:26px;padding:15px 26px;font-size:14px;color:var(--mute);white-space:nowrap}
-.track span b{color:var(--gold);font-weight:700}
-.track span:after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(232,180,74,.5);display:inline-block}
-@keyframes marquee{to{transform:translateX(-50%)}}
+.cards{display:grid;gap:12px}
+.gcard{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--glass);
+  border:1px solid var(--bd);backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--bd-gold)}
+.gcard .ic{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(232,180,74,.28),rgba(232,180,74,.06));border:1px solid var(--bd-gold)}
+.gcard .ic:after{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.gcard h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
+.gcard p{margin:0;font-size:12.8px;color:var(--mute);line-height:1.6}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--soft);border-radius:18px;overflow:hidden;margin:56px 0 0;background:rgba(255,255,255,.014)}
-.stat{padding:26px 24px;border-left:1px solid var(--soft)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font-size:26px;font-weight:700;color:var(--gold);line-height:1.3}
-.stat span{font-size:13.5px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0}
+.st{text-align:center;padding:18px 12px;border-radius:16px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(12px)}
+.st b{display:block;font-size:21px;font-weight:700;color:var(--gold);line-height:1.3}
+.st span{font-size:12.5px;color:var(--mute)}
 
 /* sections */
 section{padding:96px 0 0}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
-.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13.5px;font-weight:700}
-.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-h2{font-size:clamp(1.8rem,3.2vw,2.7rem);font-weight:700;margin:12px 0 0;line-height:1.2}
-.sub{color:var(--mute);font-size:15.5px;margin:0;max-width:32ch}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13px;font-weight:700}
+.eyebrow:before{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+h2{font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;margin:10px 0 0;line-height:1.22}
+.head .sub2{color:var(--mute);font-size:14.5px;margin:0;max-width:30ch}
 
-/* game block */
-.game{display:grid;grid-template-columns:1.08fr .92fr;gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;
-  background:linear-gradient(165deg,var(--panel2),var(--panel));transition:border-color .3s,box-shadow .3s}
-.game:hover{border-color:rgba(232,180,74,.4);box-shadow:0 50px 110px -60px rgba(232,180,74,.5)}
-.game .shot{position:relative;min-height:360px;overflow:hidden}
+.panel{border-radius:24px;border:1px solid var(--bd);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));backdrop-filter:blur(14px);box-shadow:var(--shadow);overflow:hidden}
+.game{display:grid;grid-template-columns:1.06fr .94fr}
+.game .shot{position:relative;min-height:380px;overflow:hidden}
 .game .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1s ease}
-.game:hover .shot img{transform:scale(1.045)}
-.game .body{padding:46px 42px;display:flex;flex-direction:column;justify-content:center}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tag{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:3px 13px}
-.game h3{font-size:clamp(1.7rem,2.6vw,2.15rem);margin:0 0 12px;font-weight:700}
-.game p{color:var(--mute);margin:0 0 22px;font-size:16px}
-.list{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:9px}
-.list li{display:flex;gap:10px;align-items:flex-start;color:#cfc9bd;font-size:15px}
-.list li:before{content:"";width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg);flex:none;box-shadow:0 0 12px rgba(232,180,74,.6)}
-.hint{color:var(--mute);font-size:13px;margin-top:12px}
+.game:hover .shot img{transform:scale(1.04)}
+.game .body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tag{font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--bd-gold);background:rgba(232,180,74,.08);border-radius:999px;padding:3px 12px}
+.game h3{font-size:clamp(1.55rem,2.4vw,2rem);margin:0 0 12px;font-weight:700;line-height:1.3}
+.game p{color:var(--mute);margin:0 0 20px;font-size:15.5px}
+.list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;color:#d2ccc0;font-size:14.5px}
+.list li:before{content:"";width:6px;height:6px;margin-top:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg);flex:none;box-shadow:0 0 10px rgba(232,180,74,.7)}
+.hint{color:var(--mute);font-size:12.5px;margin-top:11px}
 
-/* gifts */
-.gifts{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.gift{grid-column:span 2}
+.gifts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.gift{grid-column:span 2;padding:24px 22px;border-radius:18px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(12px);
+  transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
 .gift:nth-child(4),.gift:nth-child(5){grid-column:span 3}
-.gift{position:relative;border:1px solid var(--soft);border-radius:18px;padding:26px 24px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
-  overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
-.gift:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 30px 60px -40px rgba(232,180,74,.8)}
-.gift:after{content:"";position:absolute;top:-60px;left:-60px;width:150px;height:150px;background:radial-gradient(closest-side,rgba(232,180,74,.22),transparent);pointer-events:none}
-.gift .n{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:1px 9px;display:inline-block;margin-bottom:16px}
-.gift h4{margin:0 0 6px;font-size:18.5px;font-weight:700}
-.gift p{margin:0;color:var(--mute);font-size:15px}
+.gift:hover{transform:translateY(-4px);border-color:var(--bd-gold);box-shadow:0 30px 60px -40px rgba(232,180,74,.9)}
+.gift:after{content:"";position:absolute;top:-70px;left:-70px;width:170px;height:170px;background:radial-gradient(closest-side,rgba(232,180,74,.22),transparent);pointer-events:none}
+.gift .n{font-size:11.5px;font-weight:700;color:var(--gold);border:1px solid var(--bd-gold);border-radius:8px;padding:1px 8px;display:inline-block;margin-bottom:14px}
+.gift h4{margin:0 0 5px;font-size:17px;font-weight:700}
+.gift p{margin:0;color:var(--mute);font-size:13.8px;line-height:1.65}
 
-/* gallery */
-.gal{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-.gal figure{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--soft);aspect-ratio:2.28/1}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;bottom:0;right:0;left:0;padding:36px 18px 14px;font-size:13px;color:#e7e0d2;
-  background:linear-gradient(transparent,rgba(7,8,11,.86))}
+.gal{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.gal figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:2.28/1;box-shadow:var(--shadow)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;font-size:12.5px;color:#e9e2d4;background:linear-gradient(transparent,rgba(5,6,10,.9))}
 
-/* projects */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.tile{position:relative;border:1px solid var(--soft);border-radius:18px;padding:30px 28px;background:rgba(255,255,255,.018);overflow:hidden;transition:border-color .3s,transform .3s}
-.tile:hover{border-color:var(--line);transform:translateY(-3px)}
-.tile .chip2{font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 12px;display:inline-block;margin-bottom:14px}
-.tile h4{margin:0 0 6px;font-size:18.5px;font-weight:700}
-.tile p{margin:0;color:var(--mute);font-size:14.5px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tile{padding:28px 26px;border-radius:18px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(12px);transition:transform .3s,border-color .3s}
+.tile:hover{transform:translateY(-3px);border-color:var(--bd-gold)}
+.tile .c2{font-size:11.5px;font-weight:700;color:var(--gold);border:1px solid var(--bd-gold);border-radius:999px;padding:2px 11px;display:inline-block;margin-bottom:13px}
+.tile h4{margin:0 0 6px;font-size:17.5px;font-weight:700}
+.tile p{margin:0;color:var(--mute);font-size:13.8px;line-height:1.65}
 
-/* cta band */
-.band{margin:96px 0 0;position:relative;border:1px solid var(--line);border-radius:26px;overflow:hidden;
-  background:linear-gradient(150deg,rgba(232,180,74,.12),rgba(232,180,74,.02) 60%),var(--panel);text-align:center;padding:64px 30px}
-.band:before{content:"";position:absolute;inset:auto -10% -60% -10%;height:340px;background:radial-gradient(closest-side,rgba(232,180,74,.28),transparent);filter:blur(18px)}
-.band h3{position:relative;font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 12px;font-weight:700}
-.band p{position:relative;color:var(--mute);margin:0 0 26px;font-size:16px}
+.band{margin:96px 0 0;position:relative;text-align:center;padding:62px 28px;border-radius:26px;overflow:hidden;
+  border:1px solid var(--bd-gold);background:linear-gradient(160deg,rgba(232,180,74,.14),rgba(255,255,255,.02) 55%),rgba(10,12,17,.6);backdrop-filter:blur(16px)}
+.band:before{content:"";position:absolute;inset:auto -10% -70% -10%;height:360px;background:radial-gradient(closest-side,rgba(232,180,74,.32),transparent);filter:blur(24px)}
+.band h3{position:relative;font-size:clamp(1.7rem,3.2vw,2.4rem);margin:0 0 10px;font-weight:700}
+.band p{position:relative;color:var(--mute);margin:0 0 24px;font-size:15px}
 .band .btn{position:relative}
 
-/* footer */
-footer{margin-top:80px;border-top:1px solid var(--soft);padding:38px 0 56px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px}
-footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--soft);padding-bottom:1px;transition:color .25s,border-color .25s}
-footer a:hover{color:var(--gold-hi);border-color:var(--line)}
+footer{margin-top:72px;padding:34px 0 54px;border-top:1px solid rgba(255,255,255,.07)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:1px;transition:color .25s}
+footer a:hover{color:var(--gold-hi)}
 
 /* motion */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
-.hero .chip,.hero h1,.hero .lead,.hero .cta,.hero .meta-row,.hero .visual{animation:up 1s cubic-bezier(.2,.7,.3,1) both}
-.hero h1{animation-delay:.06s}.hero .lead{animation-delay:.13s}.hero .cta{animation-delay:.2s}
-.hero .meta-row{animation-delay:.26s}.hero .visual{animation-delay:.16s}
+.hero .badge,.hero h1,.hero .sub,.hero .cta,.hero .note,.hero .art,.hero .gcard{animation:up 1s cubic-bezier(.2,.7,.3,1) both}
+.hero h1{animation-delay:.06s}.hero .sub{animation-delay:.12s}.hero .cta{animation-delay:.18s}
+.hero .note{animation-delay:.24s}.hero .art{animation-delay:.1s}
+.hero .gcard:nth-child(1){animation-delay:.26s}.hero .gcard:nth-child(2){animation-delay:.34s}.hero .gcard:nth-child(3){animation-delay:.42s}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-@media(min-width:1001px){.visual{margin-left:-4vw}}
-@media(max-width:1000px){
-  .hero{padding:52px 0 12px}
-  .hero-grid{grid-template-columns:1fr;gap:36px}
-  .frame{transform:none}
+@media(max-width:1080px){
+  .hero-in{grid-template-columns:1fr;gap:26px}
+  .art{min-height:0;order:2}
+  .art img{width:100%;margin:0}
+  .cards{order:3;grid-template-columns:1fr 1fr}
   .game{grid-template-columns:1fr}
   .game .shot{min-height:0;aspect-ratio:16/9}
   .game .body{padding:30px 24px}
   .gal{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .stat{border-top:1px solid var(--soft)}
-  .stat:nth-child(1),.stat:nth-child(2){border-top:0}
-  .stat:nth-child(3){border-left:0}
-  section{padding-top:70px}
-  .head{flex-direction:column;align-items:flex-start;gap:10px}
-  h1{font-size:clamp(2.05rem,7.4vw,2.85rem)}
-  .band{padding:46px 22px;margin-top:70px}
-}
-@media(max-width:900px){
   .gifts{grid-template-columns:1fr 1fr}
   .gift,.gift:nth-child(4),.gift:nth-child(5){grid-column:span 1}
   .gift:last-child{grid-column:span 2}
+  section{padding-top:72px}
+  .head{flex-direction:column;align-items:flex-start;gap:10px}
+  .nav-in{flex-wrap:wrap;justify-content:space-between}
+  .links{order:3;width:100%;justify-content:center;border-top:1px solid rgba(255,255,255,.07);padding-top:6px;margin-top:4px}
+  h1{font-size:clamp(2.05rem,7vw,2.9rem)}
+  .band{padding:44px 22px;margin-top:72px}
 }
-@media(max-width:620px){
+@media(max-width:560px){
   .links{display:none}
-  .glass-float{display:none}
+  .cards{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .stat{padding:20px 18px}
-  .stat b{font-size:22px}
+  .nav-in{padding:7px 8px}
 }
 @media(prefers-reduced-motion:reduce){
-  .rv,.hero .chip,.hero h1,.hero .lead,.hero .cta,.hero .meta-row,.hero .visual{opacity:1!important;transform:none!important;animation:none!important}
-  .track{animation:none}
-  .dot{animation:none}
+  .rv,.hero .badge,.hero h1,.hero .sub,.hero .cta,.hero .note,.hero .art,.hero .gcard{opacity:1!important;transform:none!important;animation:none!important}
+  .art img{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
+<div class="bg"><div class="glow"></div><div class="glow2"></div><div class="stars"></div></div>
 <div class="progress" id="progress"></div>
 
 <div class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">
-      <span class="mark"></span>
-      <span><b>ديجيتال</b><small>ألعاب وتجارب صغيرة</small></span>
-    </a>
-    <nav class="links">
-      <a href="#game">اللعبة</a>
-      <a href="#gifts">الهدايا</a>
-      <a href="#shots">من جوّه</a>
-      <a href="#projects">المشاريع</a>
-    </nav>
-    <a class="navcta" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل</a>
+    <div class="nav-in">
+      <a class="brand" href="#top"><span class="mark"></span><b>ديجيتال</b></a>
+      <nav class="links">
+        <a href="#top" class="on">الرئيسية</a>
+        <a href="#game">اللعبة</a>
+        <a href="#gifts">الهدايا</a>
+        <a href="#shots">من جوّه</a>
+        <a href="#projects">المشاريع</a>
+      </nav>
+      <a class="navcta" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل اللعبة</a>
+    </div>
   </div>
 </div>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="chip"><span class="dot"></span> الإصدار 0.1 متاح دلوقتي</span>
-      <h1>بنصنع ألعاب صغيرة،<br><span class="gold">بإحساس كبير</span></h1>
-      <p class="lead">استوديو مستقل في القاهرة. بنعمل ألعاب ويندوز وتجارب صغيرة، من الفكرة للتنفيذ. أول إصدار: مطاردة القاهرة.</p>
+  <div class="wrap hero-in">
+    <div class="copy">
+      <span class="badge"><span class="dot"></span> الإصدار 0.1 متاح دلوقتي</span>
+      <h1>بنصنع ألعاب،<br><span class="g">بإحساس كبير</span></h1>
+      <p class="sub">ديجيتال استوديو مستقل في القاهرة. بنعمل ألعاب ويندوز وتجارب صغيرة، وأول إصدار عندنا مطاردة القاهرة.</p>
       <div class="cta">
         <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">حمّل اللعبة</a>
         <a class="btn btn-ghost" href="#game">شوف اللعبة</a>
       </div>
-      <div class="meta-row"><span>مجاناً</span><i></i><span>ويندوز 64-bit</span><i></i><span>ملف واحد، حوالي 40 ميجا</span></div>
+      <div class="note">مجاناً · ويندوز 64-bit · ملف واحد حوالي 40 ميجا</div>
     </div>
-    <div class="visual">
-      <div class="halo"></div>
-      <figure class="frame">
-        <img src="assets/cairo-chase.png" alt="لقطة من لعبة مطاردة القاهرة: العربية في شارع ليلي في القاهرة">
-        <span class="glass on-frame">من داخل اللعبة</span>
-      </figure>
-      <span class="glass glass-float">مطاردة القاهرة · 2026</span>
-    </div>
-  </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="track">
-      <span>ديجيتال</span><span><b>مطاردة القاهرة</b></span><span>ألعاب ويندوز</span><span>هدايا لايف تيك توك</span><span>القاهرة</span><span>مجاناً للتحميل</span>
-      <span>ديجيتال</span><span><b>مطاردة القاهرة</b></span><span>ألعاب ويندوز</span><span>هدايا لايف تيك توك</span><span>القاهرة</span><span>مجاناً للتحميل</span>
+    <div class="art">
+      <span class="halo"></span>
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <img src="assets/hero-car.jpg" alt="عربية سباق حمراء في شارع القاهرة بالليل" width="1000" height="1000">
+    </div>
+
+    <div class="cards">
+      <div class="gcard"><span class="ic"></span><div><h4>مطاردة القاهرة</h4><p>لعبة ويندوز مجانية، تحميل مباشر.</p></div></div>
+      <div class="gcard"><span class="ic"></span><div><h4>هدايا اللايف</h4><p>الجمهور بيغيّر اللعبة في نفس اللحظة.</p></div></div>
+      <div class="gcard"><span class="ic"></span><div><h4>من غير تسجيل</h4><p>ملف واحد، فك الضغط وشغّل.</p></div></div>
     </div>
   </div>
 
   <div class="wrap">
     <div class="stats rv">
-      <div class="stat"><b>0.1</b><span>الإصدار الحالي</span></div>
-      <div class="stat"><b>40MB</b><span>حجم التحميل</span></div>
-      <div class="stat"><b>64-bit</b><span>ويندوز</span></div>
-      <div class="stat"><b>مجاناً</b><span>من غير تسجيل</span></div>
+      <div class="st"><b>0.1</b><span>الإصدار</span></div>
+      <div class="st"><b>40MB</b><span>الحجم</span></div>
+      <div class="st"><b>64-bit</b><span>ويندوز</span></div>
+      <div class="st"><b>مجاناً</b><span>من غير تسجيل</span></div>
     </div>
   </div>
 </header>
@@ -278,17 +267,11 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 <section id="game">
   <div class="wrap">
     <div class="head rv">
-      <div>
-        <div class="eyebrow">اللعبة</div>
-        <h2>مطاردة القاهرة</h2>
-      </div>
-      <p class="sub">مطاردة بوليس بالليل في شوارع المدينة، وهدايا اللايف بتغيّر اللعبة في نفس اللحظة.</p>
+      <div><div class="eyebrow">اللعبة</div><h2>مطاردة القاهرة</h2></div>
+      <p class="sub2">مطاردة بوليس بالليل في شوارع المدينة، وهدايا اللايف بتغيّر اللعبة في نفس اللحظة.</p>
     </div>
-
-    <article class="game rv">
-      <div class="shot">
-        <img src="assets/game-crop.png" alt="مطاردة القاهرة">
-      </div>
+    <article class="panel game rv">
+      <div class="shot"><img src="assets/game-crop.png" alt="مطاردة القاهرة داخل اللعبة"></div>
       <div class="body">
         <div class="tags"><span class="tag">لعبة ويندوز</span><span class="tag">مجانية</span><span class="tag">نسخة 0.1</span></div>
         <h3>سوق، اهرب، وخلّي الهدايا تلعب معاك</h3>
@@ -299,9 +282,7 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
           <li>هدايا اللايف بتصلّح، بتعطّل، وبتسلّح</li>
           <li>واجهة عربية وأصوات من جوّه اللعبة</li>
         </ul>
-        <div>
-          <a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل اللعبة</a>
-        </div>
+        <div><a class="btn btn-gold" href="https://github.com/WODIRKAL/WODIRKAL.github.io/releases/download/v0.1/CairoChase-exe.zip">تحميل اللعبة</a></div>
         <div class="hint">ملف zip واحد · فك الضغط وشغّل CairoChase.exe</div>
       </div>
     </article>
@@ -311,11 +292,8 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 <section id="gifts">
   <div class="wrap">
     <div class="head rv">
-      <div>
-        <div class="eyebrow">هدايا اللايف</div>
-        <h2>كل هدية ليها تأثير</h2>
-      </div>
-      <p class="sub">الجمهور بيشارك اللعبة من غير ما يفتحها.</p>
+      <div><div class="eyebrow">هدايا اللايف</div><h2>كل هدية ليها تأثير</h2></div>
+      <p class="sub2">الجمهور بيشارك اللعبة من غير ما يفتحها.</p>
     </div>
     <div class="gifts">
       <div class="gift rv"><span class="n">01</span><h4>وردة</h4><p>بتصلّح العربية وترجّع جزء من الصحة.</p></div>
@@ -330,11 +308,8 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 <section id="shots">
   <div class="wrap">
     <div class="head rv">
-      <div>
-        <div class="eyebrow">من جوّه اللعبة</div>
-        <h2>شوارع القاهرة بالليل</h2>
-      </div>
-      <p class="sub">لوحات محلات، إضاءة، وأسفلت مبلول.</p>
+      <div><div class="eyebrow">من جوّه اللعبة</div><h2>شوارع القاهرة بالليل</h2></div>
+      <p class="sub2">لوحات محلات، إضاءة، وأسفلت مبلول.</p>
     </div>
     <div class="gal">
       <figure class="rv"><img src="assets/gal-chase.png" alt="مطاردة في شارع ليلي"><figcaption>مطاردة · عربية البوليس وراك</figcaption></figure>
@@ -346,15 +321,12 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 <section id="projects">
   <div class="wrap">
     <div class="head rv">
-      <div>
-        <div class="eyebrow">المشاريع</div>
-        <h2>اللي جاي</h2>
-      </div>
-      <p class="sub">كل مشروع بننزّله هنا أول ما يخلص.</p>
+      <div><div class="eyebrow">المشاريع</div><h2>اللي جاي</h2></div>
+      <p class="sub2">كل مشروع بننزّله هنا أول ما يخلص.</p>
     </div>
     <div class="tiles">
-      <div class="tile rv"><span class="chip2">قيد التطوير</span><h4>لعبة جديدة</h4><p>لعبة تانية بنشتغل عليها دلوقتي، بتفكرة مختلفة عن المطاردة.</p></div>
-      <div class="tile rv"><span class="chip2">قريباً</span><h4>أدوات صغيرة</h4><p>أدوات بتوفّر وقت في الشغل اليومي، هنضيفها هنا مع شرح سريع.</p></div>
+      <div class="tile rv"><span class="c2">قيد التطوير</span><h4>لعبة جديدة</h4><p>لعبة تانية بنشتغل عليها دلوقتي، بتفكرة مختلفة عن المطاردة.</p></div>
+      <div class="tile rv"><span class="c2">قريباً</span><h4>أدوات صغيرة</h4><p>أدوات بتوفّر وقت في الشغل اليومي، هنضيفها هنا مع شرح سريع.</p></div>
     </div>
   </div>
 </section>
@@ -378,8 +350,7 @@ footer a:hover{color:var(--gold-hi);border-color:var(--line)}
 (function(){
   var bar=document.getElementById('progress');
   function onScroll(){
-    var h=document.documentElement;
-    var max=h.scrollHeight-h.clientHeight;
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
     bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
   }
   document.addEventListener('scroll',onScroll,{passive:true});onScroll();
