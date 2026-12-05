@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ديجيتال — ألعاب وتجارب صغيرة</title>
+<meta name="description" content="ديجيتال استوديو مستقل بيصنع ألعاب ويندوز وتجارب صغيرة. أول إصدار: مطاردة القاهرة، متاحة للتحميل مجاناً.">
+<meta name="theme-color" content="#08090c">
+<link rel="preload" as="image" href="assets/cairo-chase.png">
+<style>
+@font-face{font-family:Noto;src:url(assets/NotoSansArabic-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Noto;src:url(assets/NotoSansArabic-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{
+  --bg:#08090c;
+  --panel:#0f1117;
+  --panel2:#14171f;
+  --line:rgba(232,180,74,.18);
+  --line-soft:rgba(244,241,234,.09);
+  --gold:#e8b44a;
+  --gold-hi:#f8e0a8;
+  --text:#f4f1ea;
+  --mute:#a69f92;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Noto,Tahoma,sans-serif;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1200px 700px at 78% -14%,rgba(232,180,74,.14),transparent 62%),
+    radial-gradient(800px 520px at 4% 4%,rgba(232,180,74,.05),transparent 60%),
+    radial-gradient(1000px 760px at 50% 112%,rgba(232,180,74,.06),transparent 65%);
+  background-repeat:no-repeat;
+}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,180,74,.55),transparent);z-index:60}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,9,12,.74);border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.mark{width:14px;height:14px;background:linear-gradient(140deg,var(--gold-hi),var(--gold));transform:rotate(45deg);border-radius:3px;box-shadow:0 0 20px rgba(232,180,74,.6)}
+.brand b{font-size:23px;font-weight:700;display:block;line-height:1.2}
+.brand small{font-size:12.5px;color:var(--mute);display:block;line-height:1.2}
+.links{display:flex;gap:32px;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none;transition:color .25s}
+.links a:hover{color:var(--gold-hi)}
+
+/* hero */
+.hero{padding:104px 0 20px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:14px;font-weight:700}
+.eyebrow:before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+h1{font-size:clamp(2.5rem,6.2vw,4.9rem);line-height:1.12;font-weight:700;margin:22px 0 24px;max-width:19ch;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold-hi),var(--gold) 72%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:19px;max-width:40ch;margin:0 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;padding:15px 32px;border-radius:14px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.btn-gold{background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 16px 38px -16px rgba(232,180,74,.8)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 22px 48px -16px rgba(232,180,74,1)}
+.btn-ghost{border:1px solid var(--line-soft);color:var(--text)}
+.btn-ghost:hover{border-color:var(--line);transform:translateY(-2px)}
+.free{color:var(--mute);font-size:14px;margin-right:6px}
+
+.shot{position:relative;margin-top:64px}
+.shot:before{content:"";position:absolute;inset:-8% -6% -14% -6%;background:radial-gradient(closest-side,rgba(232,180,74,.2),transparent 74%);filter:blur(10px);z-index:0}
+.shot figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid rgba(232,180,74,.28);box-shadow:0 50px 110px -46px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;z-index:1}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 22s ease-in-out infinite alternate}
+.shot figure:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,12,.62),rgba(8,9,12,0) 46%)}
+.shot figcaption{position:absolute;bottom:18px;right:18px;z-index:2;font-size:13px;color:#e7e0d2;background:rgba(8,9,12,.55);border:1px solid rgba(244,241,234,.14);border-radius:999px;padding:6px 16px;backdrop-filter:blur(8px)}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* sections */
+section{padding:84px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 24px}
+h2{font-size:clamp(1.7rem,2.9vw,2.35rem);font-weight:700;margin:10px 0 0}
+.sec-note{color:var(--mute);font-size:15px;margin:0 0 4px}
+.rule{height:1px;background:linear-gradient(90deg,var(--line),rgba(232,180,74,.03) 70%,transparent);margin:0 0 34px}
+
+/* game card */
+.game{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.game:hover{border-color:rgba(232,180,74,.36);box-shadow:0 40px 90px -46px rgba(232,180,74,.42)}
+.game .pic{position:relative;overflow:hidden;min-height:340px}
+.game .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .9s ease}
+.game:hover .pic img{transform:scale(1.05)}
+.game .info{padding:44px 40px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:13px;font-weight:700;color:var(--gold);border:1px solid var(--line);background:rgba(232,180,74,.07);border-radius:999px;padding:3px 14px}
+.game h3{font-size:clamp(1.6rem,2.4vw,2rem);margin:0 0 12px;font-weight:700}
+.game p{color:var(--mute);margin:0 0 24px;font-size:16.5px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line-soft)}
+.meta b{color:var(--text);font-weight:700}
+.hint{color:var(--mute);font-size:13.5px;margin-top:14px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.tile{position:relative;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:18px;padding:34px 30px;overflow:hidden;transition:border-color .3s,transform .3s}
+.tile:hover{border-color:var(--line);transform:translateY(-3px)}
+.tile:after{content:"";position:absolute;top:-70px;left:-70px;width:170px;height:170px;background:radial-gradient(closest-side,rgba(232,180,74,.2),transparent);pointer-events:none}
+.tile .chip{font-size:12.5px;font-weight:700;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 13px;display:inline-block;margin-bottom:16px}
+.tile h3{margin:0 0 8px;font-size:20px;font-weight:700}
+.tile p{margin:0;color:var(--mute);font-size:15.5px}
+
+/* footer */
+footer{margin-top:80px;border-top:1px solid var(--line-soft);padding:36px 0 52px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line-soft);padding-bottom:1px;transition:color .25s,border-color .25s}
+footer a:hover{color:var(--gold-hi);border-color:var(--line)}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .shot{animation:up .95s cubic-bezier(.2,.7,.3,1) both}
+.hero h1{animation-delay:.07s}.hero .lead{animation-delay:.14s}.hero .cta{animation-delay:.21s}.hero .shot{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  h1{font-size:clamp(1.95rem,8.2vw,2.7rem);max-width:none}
+  .hero{padding:64px 0 8px}
+  .shot{margin-top:40px}
+  .shot figure{border-radius:16px}
+  .game{grid-template-columns:1fr}
+  .game .pic{min-height:0;aspect-ratio:16/9}
+  .game .info{padding:30px 24px}
+  .nav .wrap{height:66px}
+  .links{gap:18px;font-size:14px}
+  .brand small{display:none}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  section{padding-top:44px}
+  .lead{font-size:17.5px}
+}
+@media(max-width:700px){
+  .shot figcaption{display:none}
+  .hero .free{display:block;margin:4px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.hero .eyebrow,.hero h1,.hero .lead,.hero .cta,.hero .shot{opacity:1!important;transform:none!important;animation:none!important}
+  .shot img{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark"></span>
+      <span><b>ديجيتال</b><small>ألعاب وتجارب صغيرة</small></span>
+    </a>
+    <nav class="links">
+      <a href="#games">الألعاب</a>
+      <a href="#projects">المشاريع</a>
+      <a href="https://github.com/WODIRKAL" target="_blank" rel="noopener">جيت هاب</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">استوديو مستقل · القاهرة</div>
+    <h1>بنصنع ألعاب صغيرة،<br><em>بإحساس كبير</em></h1>
+    <p class="lead">ديجيتال استوديو مستقل بيعمل ألعاب ويندوز وتجارب صغيرة، من الفكرة للتنفيذ. أول إصدار عندنا لعبة مطاردة القاهرة، ومتاحة للتحميل مجاناً.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#games">حمّل اللعبة</a>
+      <a class="btn btn-ghost" href="#projects">شوف المشاريع</a>
+      <span class="free">مجاناً · من غير تسجيل</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="shot">
+      <figure>
+        <img src="assets/cairo-chase.png" alt="لقطة من لعبة مطاردة القاهرة: العربية بتجري في شوارع المدينة بالليل">
+        <figcaption>من داخل اللعبة · مطاردة القاهرة</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section id="games">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">الألعاب</div>
+        <h2>اللي نزل منّا</h2>
+      </div>
+      <p class="sec-note">تحميل مباشر، من غير حسابات ولا مشتريات.</p>
+    </div>
+    <div class="rule reveal"></div>
+
+    <article class="game reveal">
+      <div class="pic">
+        <img src="assets/cairo-chase.png" alt="مطاردة القاهرة">
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag">لعبة ويندوز</span><span class="tag">مجانية</span></div>
+        <h3>مطاردة القاهرة</h3>
+        <p>مطاردة بوليس بالليل في شوارع القاهرة. سوق بالكيبورد واهرب، والهدايا من لايف تيك توك بتغيّر اللعبة في نفس اللحظة: وردة بتصلّح العربية، دوناتس بتقفل الطريق، قلب بيدي نيترو، ورشاش للهدايا الكبيرة.</p>
+        <a class="btn btn-gold" href="DOWNLOAD_LINK_HERE">تحميل اللعبة</a>
+        <div class="hint">ملف zip واحد، فك الضغط وشغّل CairoChase.exe</div>
+        <div class="meta">
+          <span><b>ويندوز</b> 64-bit</span>
+          <span><b>الحجم</b> حوالي 40 ميجا</span>
+          <span><b>الإصدار</b> 0.1</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">المشاريع</div>
+        <h2>شغل تاني في الطريق</h2>
+      </div>
+      <p class="sec-note">كل مشروع بننزّله هنا أول ما يخلص.</p>
+    </div>
+    <div class="rule reveal"></div>
+    <div class="grid">
+      <div class="tile reveal">
+        <span class="chip">قيد التطوير</span>
+        <h3>لعبة جديدة</h3>
+        <p>لعبة تانية بنشتغل عليها دلوقتي. هتلاقي هنا تفاصيلها ولينك التحميل أول ما تخلص.</p>
+      </div>
+      <div class="tile reveal">
+        <span class="chip">قريباً</span>
+        <h3>مشروع صغير</h3>
+        <p>أداة صغيرة بتوفّر وقت في الشغل اليومي. هنضيفها هنا مع شرح سريع لطريقة استخدامها.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">ديجيتال</b> · ألعاب وتجارب صغيرة · القاهرة</div>
+    <div><a href="https://github.com/WODIRKAL" target="_blank" rel="noopener">github.com/WODIRKAL</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('in');return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+  for(var j=0;j<els.length;j++)io.observe(els[j]);
+})();
+</script>
+</body>
+</html>
