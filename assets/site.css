@@ -334,3 +334,12 @@ footer a:hover{color:var(--gold-hi)}
 }
 .hero2{display:grid;grid-template-columns:1fr 1.22fr;gap:30px;align-items:center}
 @media(max-width:1080px){.hero2{grid-template-columns:1fr;gap:24px}}
+
+/* ---------- install video ---------- */
+.vid{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:28px;align-items:center;padding:22px;border-radius:22px;border:1px solid var(--bd);background:var(--glass);box-shadow:var(--shadow)}
+.vid video{width:100%;max-height:540px;border-radius:16px;background:#000;display:block}
+.vidbody h3{margin:0 0 10px;font-size:20px}
+.vidbody .list{margin:0 0 18px}
+.band .cta{justify-content:center;position:relative;margin-bottom:6px}
+@media(max-width:1080px){.vid{grid-template-columns:1fr;gap:18px}.vid video{max-height:none}}
+@media(max-width:560px){.vid{padding:14px}}
