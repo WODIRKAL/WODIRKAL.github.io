@@ -307,7 +307,7 @@
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 
   // nav active state
-  var links=[].slice.call(document.querySelectorAll('.links a'));
+  var links=[].slice.call(document.querySelectorAll('.links a')).filter(function(a){var h=a.getAttribute('href')||'';return h.charAt(0)==='#';});
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
   var navIo=new IntersectionObserver(function(es){
     es.forEach(function(e){
