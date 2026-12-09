@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>الزيارات</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #100d0a; color: #f4efe6;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    padding: 24px;
+  }
+  .box { width: 100%; max-width: 420px; }
+  h1 { font-size: 18px; font-weight: 600; margin: 0 0 18px; color: #e8c07a; letter-spacing: .2px; }
+  .row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 14px 16px; margin-bottom: 10px;
+    background: #1b1610; border: 1px solid #2a231a; border-radius: 12px;
+  }
+  .row span { font-size: 15px; color: #cfc6b6; }
+  .row b { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f7f2ea; }
+  button {
+    width: 100%; margin-top: 6px; padding: 13px 16px; font: inherit; font-size: 15px; font-weight: 600;
+    color: #201a12; background: #e8c07a; border: 0; border-radius: 12px; cursor: pointer;
+  }
+  button:active { transform: translateY(1px); }
+  button[disabled] { opacity: .6; cursor: default; }
+  #msg { margin: 12px 2px 0; font-size: 13px; color: #e07a7a; min-height: 18px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>الزيارات</h1>
+
+  <div class="row"><span>الموقع كله</span><b id="site">…</b></div>
+  <div class="row"><span>نور</span><b id="noor">…</b></div>
+  <div class="row"><span>مطاردة القاهرة</span><b id="chase">…</b></div>
+
+  <button id="refresh" type="button">تحديث</button>
+  <p id="msg" role="status"></p>
+</div>
+
+<script>
+(function () {
+  var KEYS = {
+    site:  'wodirkal-site-b4ea789fa8901564',
+    noor:  'wodirkal-noor-15ac35a5143a51ce',
+    chase: 'wodirkal-chase-4757595cc9c1fc78'
+  };
+  var API = 'https://countapi.mileshilliard.com/api/v1/get/';
+  var btn = document.getElementById('refresh');
+  var msg = document.getElementById('msg');
+
+  function read(key) {
+    return fetch(API + key + '?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) return 0;          // counter never hit yet
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (j) { return j.value; });
+  }
+
+  function load() {
+    btn.disabled = true;
+    msg.textContent = '';
+    var ids = Object.keys(KEYS);
+    var failed = 0;
+    ids.forEach(function (id) { document.getElementById(id).textContent = '…'; });
+    var jobs = ids.map(function (id) {
+      return read(KEYS[id])
+        .then(function (v) { document.getElementById(id).textContent = v; })
+        .catch(function () { failed++; document.getElementById(id).textContent = '—'; });
+    });
+    Promise.all(jobs).then(function () {
+      btn.disabled = false;
+      if (failed) msg.textContent = 'مقدرتش أقرا ' + failed + ' من العدادات. جرّب تحديث تاني.';
+    });
+  }
+
+  btn.addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
