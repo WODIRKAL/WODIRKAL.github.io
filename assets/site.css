@@ -52,6 +52,9 @@ button{font:inherit}
 .navcta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;border:0;cursor:pointer;
   background:linear-gradient(160deg,var(--gold-hi),var(--gold));color:#160f02;box-shadow:0 12px 30px -14px rgba(232,180,74,.95);transition:transform .2s}
 .navcta:hover{transform:translateY(-1px)}
+.navcta-ghost{background:rgba(255,255,255,.045);color:var(--text);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.navcta-ghost:hover{transform:translateY(-1px);border-color:var(--bd-gold);color:var(--gold)}
+@media(max-width:560px){.navcta-ghost{padding:9px 14px;font-size:13px}.nav-in{gap:8px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:46px 0 6px;overflow:hidden}

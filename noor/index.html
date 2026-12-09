@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نور | ديجيتال — مساعد شخصي بيشتغل أوفلاين</title>
 <meta name="description" content="نور: مساعد شخصي بيشتغل أوفلاين على الموبايل والكمبيوتر. وش بيتكلم، صوت مصري، وفهم كامل للكلام من غير إنترنت. مشروع من ديجيتال.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ديجيتال">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://wodirkal.github.io/noor/">
+<meta property="og:title" content="نور | ديجيتال — مساعد شخصي بيشتغل أوفلاين">
+<meta property="og:description" content="نور: مساعد شخصي بيشتغل أوفلاين على الموبايل والكمبيوتر. وش بيتكلم، صوت مصري، وفهم كامل للكلام من غير إنترنت. مشروع من ديجيتال.">
+<meta property="og:image" content="https://wodirkal.github.io/assets/img/og-noor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نور، المساعد الشخصي الأوفلاين">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نور | ديجيتال — مساعد شخصي بيشتغل أوفلاين">
+<meta name="twitter:description" content="نور: مساعد شخصي بيشتغل أوفلاين على الموبايل والكمبيوتر. وش بيتكلم، صوت مصري، وفهم كامل للكلام من غير إنترنت. مشروع من ديجيتال.">
+<meta name="twitter:image" content="https://wodirkal.github.io/assets/img/og-noor.jpg">
 <meta name="theme-color" content="#05060a">
 <meta name="color-scheme" content="dark">
 <link rel="preload" as="font" type="font/ttf" href="../assets/NotoSansArabic-Bold.ttf" crossorigin>
@@ -41,7 +58,7 @@
     <a href="#versions">النسخ</a>
     <a href="#details">التفاصيل</a>
   </nav>
-  <button class="navcta" data-soon>التحميل قريبًا</button>
+  <a class="navcta" href="https://t.me/MrHessam25" rel="noopener" target="_blank">كلّمني على تليجرام</a>
 </div></div></div>
 
 <main id="top">
@@ -275,8 +292,7 @@
   <div class="band rv">
     <h3>نور جاهز تقريبًا</h3>
     <p>بنخلّص آخر مراجعة على النسخة الأولى، وبعدها التحميل بيفتح على نفس الصفحة دي.</p>
-    <button class="btn btn-gold" data-soon>التحميل قريبًا</button>
-    <div class="soonmsg" id="soonmsg"></div>
+    <a class="btn btn-gold" href="https://t.me/MrHessam25" rel="noopener" target="_blank">كلّمني على تليجرام</a>
   </div>
 
   <footer>
@@ -302,14 +318,6 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   },{rootMargin:'0px 0px -12% 0px',threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-
-  var msg=document.getElementById('soonmsg');
-  document.querySelectorAll('[data-soon]').forEach(function(b){
-    b.addEventListener('click',function(){
-      if(msg){ msg.textContent='التحميل لسه مقفول. بنخلّص المراجعة الأخيرة، وهيفتح على الصفحة دي.'; }
-      document.getElementById('versions').scrollIntoView({behavior:'smooth',block:'start'});
-    });
-  });
 
   // nav active state
   var links=[].slice.call(document.querySelectorAll('.links a'));
