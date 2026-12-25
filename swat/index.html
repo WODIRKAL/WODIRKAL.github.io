@@ -96,6 +96,25 @@
              border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:18px solid rgba(255,179,71,.85);
              filter:drop-shadow(0 0 6px rgba(0,0,0,.8)); }
   #navArrow.on{ opacity:.9; }
+  /* ---------- calibration ---------- */
+  #calibBtn{ position:absolute; top:14px; left:16px; pointer-events:auto; cursor:pointer; font-size:10px; letter-spacing:.14em;
+             background:rgba(10,14,16,.6); color:#cbd3d8; border:1px solid rgba(255,255,255,.18); border-radius:3px; padding:5px 9px; }
+  #calib{ position:fixed; top:0; right:0; bottom:0; width:min(88vw,330px); z-index:80; background:rgba(9,12,14,.94);
+          border-left:1px solid rgba(255,179,71,.25); padding:14px 14px 70px; overflow-y:auto; display:none; direction:ltr; }
+  #calib.on{ display:block; }
+  #calib h3{ margin:0 0 10px; font-size:11px; letter-spacing:.2em; color:#ffb347; text-transform:uppercase; font-weight:600; }
+  #calib .row{ margin-bottom:9px; }
+  #calib .row label{ display:flex; justify-content:space-between; font-size:10px; letter-spacing:.08em; color:#9aa5ac; margin-bottom:3px; }
+  #calib .row label b{ color:#e9e4d8; font-weight:600; font-variant-numeric:tabular-nums; }
+  #calib input[type=range]{ width:100%; height:18px; accent-color:#ffb347; }
+  #calib select, #calib textarea{ width:100%; background:#11171a; color:#dfe5e8; border:1px solid rgba(255,255,255,.14);
+          border-radius:3px; font:inherit; font-size:11px; padding:5px; }
+  #calib textarea{ height:74px; margin-top:6px; resize:vertical; }
+  #calib .btns{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  #calib button{ flex:1 1 46%; font:inherit; font-size:10.5px; padding:8px 6px; border-radius:3px; cursor:pointer;
+          background:rgba(255,179,71,.12); color:#ffd79b; border:1px solid rgba(255,179,71,.35); }
+  #calib button.ghost{ background:rgba(255,255,255,.05); color:#a7b1b7; border-color:rgba(255,255,255,.16); }
+  #calib .sep{ margin:14px 0 8px; border-top:1px solid rgba(255,255,255,.1); padding-top:10px; }
   #credits{ position:absolute; top:44px; left:16px; right:auto; font-size:8px; letter-spacing:.03em; color:#7b868d; max-width:54vw; line-height:1.6; text-align:left; opacity:.7; }
   #credits b{ color:#8d9599; font-weight:600; }
   #fps{ position:absolute; top:14px; left:16px; font-size:10px; color:#5f6a70; letter-spacing:.1em; font-variant-numeric:tabular-nums; }
@@ -142,6 +161,7 @@
   <div class="vignette"></div>
   <div id="fps">--</div>
   <div id="objective"></div>
+  <div id="calibBtn">ضبط</div>
   <div id="navArrow"></div>
   <div id="instruction"></div>
   <div id="healthWrap"><div id="healthFill"></div></div>
@@ -155,6 +175,33 @@
   <div id="reloadTip">إعادة تلقيم</div>
   <div id="toast"></div>
   <div id="hint"><span>WASD</span> حركة · <span>SHIFT</span> جري · <span>SPACE</span> نط · <span>C</span> قعدة · <span>زر الماوس الأيمن</span> تصويب · <span>زر الماوس الأيسر</span> ضرب نار · <span>R</span> إعادة تلقيم · <span>F</span> سكينة</div>
+</div>
+
+<div id="calib">
+  <h3>Calibration</h3>
+  <div class="row"><label>Player Y offset <b id="vPlayerY">0.00</b></label><input type="range" id="sPlayerY" min="-3" max="3" step="0.01" value="0"></div>
+  <div class="row"><label>Player scale <b id="vPlayerScale">1.00</b></label><input type="range" id="sPlayerScale" min="0.5" max="2" step="0.01" value="1"></div>
+  <div class="sep"></div>
+  <div class="row"><label>Camera distance <b id="vCamDist">5.60</b></label><input type="range" id="sCamDist" min="1" max="12" step="0.1" value="5.6"></div>
+  <div class="row"><label>Camera height <b id="vCamH">0.00</b></label><input type="range" id="sCamH" min="-1.5" max="2" step="0.01" value="0"></div>
+  <div class="row"><label>Camera pitch <b id="vCamP">-0.05</b></label><input type="range" id="sCamP" min="-1" max="1" step="0.01" value="-0.05"></div>
+  <div class="sep"></div>
+  <div class="row"><label>Weapon <b id="vWeapon">-</b></label>
+    <select id="calWeapon"><option value="pistol">pistol</option><option value="rifle">AK-47S</option><option value="m4">M4A1</option><option value="deagle">Desert Eagle</option><option value="mp5">MP5</option></select>
+  </div>
+  <div class="row"><label>gun offset X <b id="vOx">0.00</b></label><input type="range" id="sOx" min="-0.3" max="0.3" step="0.005" value="0"></div>
+  <div class="row"><label>gun offset Y <b id="vOy">0.00</b></label><input type="range" id="sOy" min="-0.3" max="0.3" step="0.005" value="0"></div>
+  <div class="row"><label>gun offset Z <b id="vOz">0.00</b></label><input type="range" id="sOz" min="-0.3" max="0.3" step="0.005" value="0"></div>
+  <div class="row"><label>gun rot X <b id="vRx">0</b></label><input type="range" id="sRx" min="-180" max="180" step="1" value="0"></div>
+  <div class="row"><label>gun rot Y <b id="vRy">0</b></label><input type="range" id="sRy" min="-180" max="180" step="1" value="0"></div>
+  <div class="row"><label>gun rot Z <b id="vRz">0</b></label><input type="range" id="sRz" min="-180" max="180" step="1" value="0"></div>
+  <div class="btns">
+    <button id="calFloor">أرضية تلقائية</button>
+    <button id="calCopy">نسخ الإعدادات</button>
+    <button id="calReset" class="ghost">إعادة ضبط</button>
+    <button id="calClose" class="ghost">إغلاق</button>
+  </div>
+  <textarea id="calJson" placeholder="JSON"></textarea>
 </div>
 
 <div id="fade"></div>
