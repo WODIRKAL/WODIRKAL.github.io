@@ -96,6 +96,34 @@
              border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:18px solid rgba(255,179,71,.85);
              filter:drop-shadow(0 0 6px rgba(0,0,0,.8)); }
   #navArrow.on{ opacity:.9; }
+  /* ---------- lobby ---------- */
+  #lobby{ position:fixed; inset:0; z-index:75; display:none; flex-direction:column; align-items:center; justify-content:center;
+          background:radial-gradient(circle at 50% 35%, #161c21 0%, #05070a 80%); direction:rtl; }
+  #lobby.on{ display:flex; }
+  #lobby .box{ width:min(92vw,380px); display:flex; flex-direction:column; gap:10px; }
+  #lobby h2{ margin:0 0 4px; font-size:13px; letter-spacing:.28em; color:#cbbfa4; text-align:center; text-transform:uppercase; }
+  #lobby label{ font-size:10px; letter-spacing:.14em; color:#8d9aa2; margin-bottom:2px; display:block; }
+  #lobby input, #lobby select{ width:100%; background:#10161a; color:#e6e1d6; border:1px solid rgba(255,255,255,.15);
+          border-radius:3px; padding:9px 10px; font:inherit; font-size:13px; }
+  #lobby .two{ display:flex; gap:8px; }
+  #lobby .two > div{ flex:1; }
+  #lobby .sides{ display:flex; gap:8px; }
+  #lobby .side{ flex:1; padding:10px; text-align:center; border-radius:3px; border:1px solid rgba(255,255,255,.15);
+          color:#9aa5ac; cursor:pointer; font-size:12px; }
+  #lobby .side.sel{ border-color:rgba(255,179,71,.6); color:#ffd79b; background:rgba(255,179,71,.12); }
+  #lobby .go{ padding:12px; border-radius:4px; border:1px solid rgba(255,179,71,.4); background:rgba(255,179,71,.14);
+          color:#ffd79b; font:inherit; font-size:14px; cursor:pointer; }
+  #lobby .go.ghost{ background:rgba(255,255,255,.05); color:#a7b1b7; border-color:rgba(255,255,255,.16); font-size:12px; }
+  #lobby .status{ font-size:11px; color:#8d9aa2; text-align:center; min-height:32px; line-height:1.7; }
+  #lobby .roster{ font-size:11px; color:#c7d0d5; background:rgba(255,255,255,.04); border-radius:3px; padding:8px; }
+  #lobby .roster div{ display:flex; justify-content:space-between; padding:2px 0; }
+  #lobby .roster .n{ color:#ffcf8a; }
+  #matchbar{ position:absolute; top:10px; left:50%; transform:translateX(-50%); display:none; align-items:center; gap:14px;
+          background:rgba(8,10,11,.62); border:1px solid rgba(255,255,255,.12); border-radius:4px; padding:6px 14px;
+          font-size:12px; letter-spacing:.08em; color:#e9e4d8; }
+  #matchbar.on{ display:flex; }
+  #matchbar .sc{ color:#ffb347; font-weight:600; }
+  #matchbar .tm{ font-variant-numeric:tabular-nums; color:#cfd8dd; }
   /* ---------- calibration ---------- */
   #calibBtn{ position:absolute; top:14px; left:16px; pointer-events:auto; cursor:pointer; font-size:10px; letter-spacing:.14em;
              background:rgba(10,14,16,.6); color:#cbd3d8; border:1px solid rgba(255,255,255,.18); border-radius:3px; padding:5px 9px; }
@@ -177,6 +205,36 @@
   <div id="hint"><span>WASD</span> حركة · <span>SHIFT</span> جري · <span>SPACE</span> نط · <span>C</span> قعدة · <span>زر الماوس الأيمن</span> تصويب · <span>زر الماوس الأيسر</span> ضرب نار · <span>R</span> إعادة تلقيم · <span>F</span> سكينة</div>
 </div>
 
+<div id="lobby">
+  <div class="box">
+    <h2>غرفة الأونلاين</h2>
+    <div class="two">
+      <div><label>كود الغرفة (فاضي = غرفة جديدة)</label><input id="lbCode" inputmode="numeric" placeholder="1234"></div>
+      <div><label>اسمك</label><input id="lbName" placeholder="اسمك"></div>
+    </div>
+    <div class="two">
+      <div><label>الوضع</label>
+        <select id="lbMode"><option value="1v1">1 ضد 1</option><option value="2v2">2 ضد 2</option><option value="3v3">3 ضد 3</option><option value="3v1">3 ضد 1</option></select>
+      </div>
+      <div><label>المدة</label>
+        <select id="lbDur"><option value="60">دقيقة</option><option value="120" selected>دقيقتين</option><option value="180">3 دقايق</option><option value="300">5 دقايق</option></select>
+      </div>
+    </div>
+    <label>ناحيتك</label>
+    <div class="sides">
+      <div class="side sel" id="lbNorth">شمال</div>
+      <div class="side" id="lbSouth">يمين</div>
+    </div>
+    <button class="go" id="lbJoin">دخول الغرفة</button>
+    <button class="go ghost" id="lbReady">جاهز</button>
+    <div class="status" id="lbStatus">اختار الناحية واضغط دخول</div>
+    <div class="roster" id="lbRoster"></div>
+    <button class="go ghost" id="lbClose">رجوع للساحة (لعب فردي)</button>
+  </div>
+</div>
+
+<div id="matchbar"><span class="sc" id="mbNorth">0</span><span>شمال</span><span class="tm" id="mbTime">2:00</span><span>يمين</span><span class="sc" id="mbSouth">0</span></div>
+
 <div id="calib">
   <h3>Calibration</h3>
   <div class="row"><label>Player Y offset <b id="vPlayerY">0.00</b></label><input type="range" id="sPlayerY" min="-3" max="3" step="0.01" value="0"></div>
@@ -212,6 +270,7 @@
   <div class="ms">ماب ١ — السجن</div>
   <div class="mbtn">
     <button id="menuArena">ابدأ — ساحة صناعية</button>
+    <button id="menuOnline" class="ghost">أونلاين — غرفة مع صحابك</button>
     <button id="menuPrison">السجن (قديم)</button>
     <button id="menuStreet" class="ghost">شارع تجريبي (أسلحة وحركة)</button>
   </div>
