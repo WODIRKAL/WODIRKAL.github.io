@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SWAT · مهمة شارع مصري — ديمو</title>
+<style>
+  :root{ --amber:#ffb347; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; height:100%; width:100%; overflow:hidden; background:#0b0d0e; }
+  body{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        color:#e9e4d8; user-select:none; -webkit-user-select:none; touch-action:none; }
+  #c{ display:block; width:100%; height:100%; touch-action:none; }
+
+  /* ---------- loader ---------- */
+  #loader{ position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           background:radial-gradient(circle at 50% 40%, #1a1f24 0%, #07090a 75%); z-index:50; transition:opacity .5s ease; }
+  #loader.hide{ opacity:0; pointer-events:none; }
+  #loader .title{ font-size:15px; letter-spacing:.32em; text-transform:uppercase; color:#cbbfa4; margin-bottom:6px; }
+  #loader .sub{ font-size:12px; letter-spacing:.18em; color:#6d7a82; margin-bottom:26px; }
+  #bar{ width:min(62vw,320px); height:3px; background:#1e262b; border-radius:3px; overflow:hidden; }
+  #barFill{ height:100%; width:0%; background:linear-gradient(90deg,#7a5b1f,#ffb347); transition:width .25s ease; }
+  #loadPct{ margin-top:12px; font-size:11px; letter-spacing:.2em; color:#8d9aa2; }
+  #loadNote{ margin-top:22px; font-size:11px; color:#5d686e; letter-spacing:.06em; text-align:center; max-width:80vw; line-height:1.7; }
+
+  /* ---------- hud ---------- */
+  #hud{ position:fixed; inset:0; pointer-events:none; z-index:20; }
+  #hud.hide{ display:none; }
+  .vignette{ position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+  #status{ position:absolute; top:14px; right:16px; text-align:right; font-size:10px; letter-spacing:.22em;
+           color:#8f9aa1; text-transform:uppercase; line-height:1.9; }
+  #status b{ color:#ffb347; font-weight:600; letter-spacing:.16em; }
+  #ammo{ direction:ltr; position:absolute; left:18px; bottom:calc(18px + env(safe-area-inset-bottom));
+         display:flex; align-items:flex-end; gap:8px; text-shadow:0 2px 10px rgba(0,0,0,.8); }
+  #ammo .mag{ font-size:34px; font-weight:700; letter-spacing:.02em; color:#f3ecdd; line-height:1; font-variant-numeric:tabular-nums; }
+  #ammo .res{ font-size:14px; color:#98a3a9; letter-spacing:.08em; padding-bottom:4px; font-variant-numeric:tabular-nums; }
+  #ammo .lbl{ position:absolute; top:-15px; left:2px; font-size:9px; letter-spacing:.26em; color:#77838a; }
+  #reloadTip{ position:absolute; left:50%; top:58%; transform:translateX(-50%); font-size:11px; letter-spacing:.3em;
+              color:#ffb347; text-transform:uppercase; opacity:0; transition:opacity .2s; }
+  #reloadTip.on{ opacity:1; }
+  #cross{ position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; opacity:0; transition:opacity .18s; }
+  #cross.on{ opacity:.92; }
+  #cross i{ position:absolute; background:#f6efe0; box-shadow:0 0 3px rgba(0,0,0,.9); }
+  #cross i:nth-child(1){ left:10px; top:0; width:1.5px; height:6px; }
+  #cross i:nth-child(2){ left:10px; bottom:0; width:1.5px; height:6px; }
+  #cross i:nth-child(3){ top:10px; left:0; height:1.5px; width:6px; }
+  #cross i:nth-child(4){ top:10px; right:0; height:1.5px; width:6px; }
+  #hitmark{ position:absolute; left:50%; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; opacity:0; }
+  #hitmark i{ position:absolute; width:7px; height:1.5px; background:#ff5a3c; box-shadow:0 0 4px rgba(255,90,60,.8); }
+  #hitmark i:nth-child(1){ left:0; top:3px; transform:rotate(45deg); }
+  #hitmark i:nth-child(2){ right:0; top:3px; transform:rotate(-45deg); }
+  #hitmark i:nth-child(3){ left:0; bottom:3px; transform:rotate(-45deg); }
+  #hitmark i:nth-child(4){ right:0; bottom:3px; transform:rotate(45deg); }
+  #hint{ position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+         font-size:10px; letter-spacing:.16em; color:#7b868d; text-align:center; line-height:1.9; white-space:nowrap; }
+  #hint span{ color:#c9bda3; }
+  #credits{ position:absolute; top:30px; left:16px; font-size:9px; letter-spacing:.06em; color:#6d787e; max-width:46vw; line-height:1.7; }
+  #credits b{ color:#8d9599; font-weight:600; }
+  #fps{ position:absolute; top:14px; left:16px; font-size:10px; color:#5f6a70; letter-spacing:.1em; font-variant-numeric:tabular-nums; }
+  #toast{ position:absolute; left:50%; top:16%; transform:translate(-50%,-8px); background:rgba(10,12,13,.72);
+          border:1px solid rgba(255,179,71,.25); color:#ffcf8a; font-size:11px; letter-spacing:.2em;
+          padding:7px 14px; border-radius:2px; opacity:0; transition:all .3s; text-transform:uppercase; }
+  #toast.on{ opacity:1; transform:translate(-50%,0); }
+
+  /* ---------- touch controls ---------- */
+  #touch{ position:fixed; inset:0; z-index:30; pointer-events:none; display:none; }
+  #touch.on{ display:block; }
+  #stick{ position:absolute; left:22px; bottom:calc(26px + env(safe-area-inset-bottom)); width:112px; height:112px;
+          border-radius:50%; border:1.5px solid rgba(233,228,216,.18); background:rgba(10,14,16,.28);
+          backdrop-filter:blur(2px); pointer-events:auto; touch-action:none; }
+  #stickKnob{ position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%;
+              background:rgba(233,228,216,.22); border:1.5px solid rgba(233,228,216,.4); }
+  #btns{ position:absolute; right:18px; bottom:calc(24px + env(safe-area-inset-bottom)); display:grid;
+         grid-template-columns:repeat(2,58px); gap:10px; pointer-events:auto; }
+  .btn{ width:58px; height:58px; border-radius:50%; border:1.5px solid rgba(233,228,216,.2);
+        background:rgba(12,16,18,.42); color:#dfd6c2; font-size:10px; letter-spacing:.1em;
+        display:flex; align-items:center; justify-content:center; text-align:center; pointer-events:auto;
+        touch-action:none; font-weight:600; }
+  .btn:active,.btn.down{ background:rgba(255,179,71,.22); border-color:rgba(255,179,71,.6); color:#ffd79b; }
+  .btn.wide{ width:126px; grid-column:span 2; justify-self:center; border-radius:8px; font-size:10px; }
+  .btn.fire{ width:76px; height:76px; grid-column:span 2; justify-self:center; font-size:11px;
+             border-color:rgba(255,90,60,.4); color:#ffb3a3; }
+  .btn.fire:active,.btn.fire.down{ background:rgba(255,90,60,.25); border-color:rgba(255,90,60,.75); }
+  #lookZone{ position:absolute; inset:0; pointer-events:auto; touch-action:none; }
+  @media (max-width:520px){ #hint{ display:none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="loader">
+  <div class="title">SWAT · MISSION</div>
+  <div class="sub">شارع مصري — ديمو</div>
+  <div id="bar"><div id="barFill"></div></div>
+  <div id="loadPct">0%</div>
+  <div id="loadNote">جاري تحميل الشخصية والسلاح<br><span style="opacity:.65">"AK-47S" by Frostoise — CC BY 4.0 — Sketchfab</span></div>
+</div>
+
+<div id="hud" class="hide">
+  <div class="vignette"></div>
+  <div id="fps">--</div>
+  <div id="credits"><b>"AK-47S" by Frostoise — CC BY 4.0 — Sketchfab</b><br>"9 mm" by Slava Zemlyanik — Sketchfab</div>
+  <div id="status"><div><b id="stState">IDLE</b></div><div id="stWeap">9MM · READY</div></div>
+  <div id="ammo"><div class="lbl">AMMO</div><div class="mag" id="mag">12</div><div class="res" id="res">/ 60</div></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"><i></i><i></i><i></i><i></i></div>
+  <div id="reloadTip">إعادة تلقيم</div>
+  <div id="toast"></div>
+  <div id="hint"><span>WASD</span> حركة · <span>SHIFT</span> جري · <span>SPACE</span> نط · <span>C</span> قعدة · <span>زر الماوس الأيمن</span> تصويب · <span>زر الماوس الأيسر</span> ضرب نار · <span>R</span> إعادة تلقيم · <span>F</span> سكينة</div>
+</div>
+
+<div id="touch">
+  <div id="lookZone"></div>
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div id="btns">
+    <div class="btn" id="bAim">تصويب</div>
+    <div class="btn" id="bReload">تلقيم</div>
+    <div class="btn fire" id="bFire">ضرب نار</div>
+    <div class="btn" id="bJump">نط</div>
+    <div class="btn" id="bCrouch">قعدة</div>
+    <div class="btn wide" id="bSwitch">2 · بندقية</div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
