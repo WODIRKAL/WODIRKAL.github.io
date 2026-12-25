@@ -56,6 +56,46 @@
   #hint{ position:absolute; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%);
          font-size:10px; letter-spacing:.16em; color:#7b868d; text-align:center; line-height:1.9; white-space:nowrap; }
   #hint span{ color:#c9bda3; }
+  /* ---------- mission hud ---------- */
+  #objective{ position:absolute; top:14px; left:50%; transform:translateX(-50%); font-size:9.5px; letter-spacing:.24em;
+              color:#8b949a; text-transform:uppercase; white-space:nowrap; }
+  #instruction{ position:absolute; top:40px; left:50%; transform:translateX(-50%); font-size:13px; letter-spacing:.06em;
+                color:#ffcf8a; background:rgba(8,10,11,.55); border:1px solid rgba(255,179,71,.22);
+                padding:7px 16px; border-radius:3px; opacity:0; transition:opacity .25s; white-space:nowrap; max-width:92vw; }
+  #instruction.on{ opacity:1; }
+  #subtitle{ position:absolute; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+             max-width:min(88vw,760px); text-align:center; font-size:14px; line-height:1.8; color:#f0e8d6;
+             background:rgba(6,8,9,.6); padding:8px 16px; border-radius:4px; opacity:0; transition:opacity .2s;
+             border-right:2px solid rgba(255,179,71,.5); }
+  #subtitle.on{ opacity:1; }
+  #subtitle b{ color:#ffb347; margin-left:6px; font-weight:600; }
+  #healthWrap{ position:absolute; left:18px; bottom:calc(74px + env(safe-area-inset-bottom)); width:120px; height:5px;
+               background:rgba(255,255,255,.12); border-radius:3px; overflow:hidden; }
+  #healthFill{ height:100%; width:100%; background:linear-gradient(90deg,#7a2a22,#d4553c); transition:width .2s; }
+  #damage{ position:absolute; inset:0; pointer-events:none; opacity:0;
+           box-shadow:inset 0 0 140px 40px rgba(190,20,10,.85); transition:opacity .12s; }
+  #fade{ position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .6s; z-index:60; }
+  #fade.on{ opacity:1; }
+  #bigMsg{ position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           opacity:0; pointer-events:none; transition:opacity .6s; z-index:61; text-align:center; }
+  #bigMsg.on{ opacity:1; }
+  #bigMsg .t1{ font-size:22px; letter-spacing:.3em; color:#ffcf8a; text-transform:uppercase; }
+  #bigMsg .t2{ margin-top:14px; font-size:13px; letter-spacing:.2em; color:#8d9aa2; }
+  /* ---------- start menu ---------- */
+  #menu{ position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         background:radial-gradient(circle at 50% 35%, #1b2126 0%, #06080a 78%); transition:opacity .5s; }
+  #menu.hide{ opacity:0; pointer-events:none; }
+  #menu .mt{ font-size:13px; letter-spacing:.34em; color:#cbbfa4; text-transform:uppercase; }
+  #menu .ms{ margin-top:10px; font-size:11px; letter-spacing:.16em; color:#6d7a82; }
+  #menu .mbtn{ margin-top:26px; display:flex; flex-direction:column; gap:12px; width:min(78vw,320px); }
+  #menu button{ font:inherit; cursor:pointer; padding:15px 18px; border-radius:4px; letter-spacing:.08em; font-size:14px;
+                background:rgba(255,179,71,.1); color:#ffd79b; border:1px solid rgba(255,179,71,.35); }
+  #menu button.ghost{ background:rgba(255,255,255,.04); color:#9aa5ac; border-color:rgba(255,255,255,.14); font-size:12px; }
+  #menu .mnote{ margin-top:22px; font-size:9.5px; color:#5d686e; letter-spacing:.05em; text-align:center; max-width:80vw; line-height:1.8; }
+  #navArrow{ position:absolute; top:64px; left:50%; width:0; height:0; opacity:0; transition:opacity .3s;
+             border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:18px solid rgba(255,179,71,.85);
+             filter:drop-shadow(0 0 6px rgba(0,0,0,.8)); }
+  #navArrow.on{ opacity:.9; }
   #credits{ position:absolute; top:44px; left:16px; right:auto; font-size:8px; letter-spacing:.03em; color:#7b868d; max-width:54vw; line-height:1.6; text-align:left; opacity:.7; }
   #credits b{ color:#8d9599; font-weight:600; }
   #fps{ position:absolute; top:14px; left:16px; font-size:10px; color:#5f6a70; letter-spacing:.1em; font-variant-numeric:tabular-nums; }
@@ -90,7 +130,7 @@
 <body>
 <canvas id="c"></canvas>
 
-<div id="loader">
+<div id="loader" class="hide">
   <div class="title">SWAT · MISSION</div>
   <div class="sub">شارع مصري — ديمو</div>
   <div id="bar"><div id="barFill"></div></div>
@@ -101,6 +141,12 @@
 <div id="hud" class="hide">
   <div class="vignette"></div>
   <div id="fps">--</div>
+  <div id="objective"></div>
+  <div id="navArrow"></div>
+  <div id="instruction"></div>
+  <div id="healthWrap"><div id="healthFill"></div></div>
+  <div id="damage"></div>
+  <div id="subtitle"></div>
   <div id="credits"><b>"AK-47S" by Frostoise — CC BY 4.0 — Sketchfab</b><br>"MP5 submachinegun" by Michael Karel — CC BY 4.0 — Sketchfab<br>"M4A1 Sopmod Remaster" by minghauLoh — CC BY 4.0 — Sketchfab<br>"Desert Eagle" by ELIZION — CC BY 4.0 — Sketchfab<br>"9 mm" by Slava Zemlyanik — CC BY 4.0 — Sketchfab</div>
   <div id="status"><div><b id="stState">IDLE</b></div><div id="stWeap">9MM · READY</div></div>
   <div id="ammo"><div class="lbl">AMMO</div><div class="mag" id="mag">12</div><div class="res" id="res">/ 60</div></div>
@@ -109,6 +155,19 @@
   <div id="reloadTip">إعادة تلقيم</div>
   <div id="toast"></div>
   <div id="hint"><span>WASD</span> حركة · <span>SHIFT</span> جري · <span>SPACE</span> نط · <span>C</span> قعدة · <span>زر الماوس الأيمن</span> تصويب · <span>زر الماوس الأيسر</span> ضرب نار · <span>R</span> إعادة تلقيم · <span>F</span> سكينة</div>
+</div>
+
+<div id="fade"></div>
+<div id="bigMsg"></div>
+
+<div id="menu">
+  <div class="mt">SWAT · المهمة</div>
+  <div class="ms">ماب ١ — السجن</div>
+  <div class="mbtn">
+    <button id="menuPrison">ابدأ المهمة — السجن</button>
+    <button id="menuStreet" class="ghost">شارع تجريبي (أسلحة وحركة)</button>
+  </div>
+  <div class="mnote">جويستيك على الموبايل · WASD على الكمبيوتر · صوت الحوار بالعربي<br>"AK-47S" by Frostoise — CC BY 4.0 — Sketchfab</div>
 </div>
 
 <div id="touch">
