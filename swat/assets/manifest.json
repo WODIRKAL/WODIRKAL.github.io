@@ -1,4 +1,54 @@
 {
- "character": null,
- "animations": []
+ "character": "./assets/character.fbx",
+ "rigFallback": "./assets/anim/idle.fbx",
+ "animations": [
+  {
+   "name": "crawl",
+   "file": "./assets/anim/crawl.fbx"
+  },
+  {
+   "name": "crouch_idle",
+   "file": "./assets/anim/crouch_idle.fbx"
+  },
+  {
+   "name": "hit",
+   "file": "./assets/anim/hit.fbx"
+  },
+  {
+   "name": "idle",
+   "file": "./assets/anim/idle.fbx"
+  },
+  {
+   "name": "jump",
+   "file": "./assets/anim/jump.fbx"
+  },
+  {
+   "name": "kick",
+   "file": "./assets/anim/kick.fbx"
+  },
+  {
+   "name": "pistol_aim",
+   "file": "./assets/anim/pistol_aim.fbx"
+  },
+  {
+   "name": "run",
+   "file": "./assets/anim/run.fbx"
+  },
+  {
+   "name": "strafe_left",
+   "file": "./assets/anim/strafe_left.fbx"
+  },
+  {
+   "name": "strafe_right",
+   "file": "./assets/anim/strafe_right.fbx"
+  },
+  {
+   "name": "victory",
+   "file": "./assets/anim/victory.fbx"
+  },
+  {
+   "name": "walk",
+   "file": "./assets/anim/walk.fbx"
+  }
+ ]
 }
